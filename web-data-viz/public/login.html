@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+  <title>Entrar | Sense Noir</title>
+</head>
+
+<body>
+
+  <header class="header">
+    <section>
+      <a href="index.html#inicio" class="brand">
+        <p>Sense Noir</p>
+        <small>MICROCLIMA · PRECISÃO · VINHEDOS</small>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html#desafio">Desafio</a>
+        <a href="index.html#solucao">Solução</a>
+        <a href="index.html#impacto">Impacto</a>
+        <a href="index.html#simulador">Simulador</a>
+      </nav>
+
+      <div class="nav-acesso">
+        <a class="cad" href="cadastro.html">Cadastre-se</a>
+        <a class="log" href="login.html" aria-current="page">Entrar</a>
+      </div>
+    </section>
+  </header>
+
+  <main class="card" id="div_login">
+    <div>
+      <span class="etapa">Área do cliente</span>
+      <h2>Acesse sua conta</h2>
+      <p class="subtitulo">Entre com o e-mail e a senha cadastrados para acompanhar a temperatura e a umidade dos
+        seus vinhedos em tempo real.</p>
+    </div>
+
+    <div class="grupo">
+      <label class="rotulo" for="ipt_email">E-mail</label>
+      <div class="campo">
+        <span class="icone">✉️</span>
+        <input type="text" id="ipt_email" placeholder="nome@suaempresa.com.br" autocomplete="email">
+      </div>
+    </div>
+
+    <div class="grupo">
+      <label class="rotulo" for="ipt_senha">Senha</label>
+      <div class="campo">
+        <span class="icone">🔒</span>
+        <input type="password" id="ipt_senha" placeholder="Digite sua senha" autocomplete="current-password">
+      </div>
+    </div>
+
+    <p class="msg-erro" id="msg_erro" role="alert"></p>
+
+    <button onclick="entrar()">Entrar</button>
+
+    <p class="link-apoio">Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+  </main>
+
+  <main class="card" id="div_exibir" style="display: none;">
+    <div>
+      <span class="etapa">Acesso liberado</span>
+      <h2>Bem-vindo!</h2>
+    </div>
+    <span id="exibir" style="color: #F3EBD3;"></span>
+  </main>
+
+</body>
+<script>
+
+   function entrar() {
+    const emailInput = document.getElementById('ipt_email');
+    const senhaInput = document.getElementById('ipt_senha');
+    const div_login = document.getElementById('div_login');
+    const div_exibir = document.getElementById('div_exibir');
+    const exibir = document.getElementById('exibir');
+
+    const email = emailInput.value.trim();
+    const senha = senhaInput.value.trim();
+
+    if (email === "" || senha === "") {
+      alert('Preencha email e senha');
+      return;
+    }
+
+    fetch("http://localhost:3333/usuarios/autenticar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ emailServer: email, senhaServer: senha })
+    })
+      .then(function (resposta) {
+        if (resposta.ok) {
+          return resposta.json();
+        }
+        return resposta.text().then(function (texto) {
+          throw new Error(texto || 'Erro ao autenticar');
+        });
+      })
+      .then(function (json) {
+        // salvar dados de sessão
+        sessionStorage.ID_USUARIO = json.id;
+        sessionStorage.NOME_USUARIO = json.nome;
+        sessionStorage.EMAIL_USUARIO = json.email;
+        sessionStorage.ID_EMPRESA = json.empresaId;
+        // gravar lista de aquários/vinhedos usando a chave esperada pelo dashboard
+        sessionStorage.AQUARIOS = JSON.stringify(json.vinhedos || []);
+
+        // mostrar feedback rápido
+        div_login.style.display = "none";
+        div_exibir.style.display = "flex";
+        exibir.innerHTML = `Login realizado com sucesso, ${json.nome}!`;
+
+        // redirecionar para dashboard (ajuste o caminho se necessário)
+        setTimeout(function () {
+          window.location.href = 'dashboard/dashboard.html';
+        }, 900);
+      })
+      .catch(function (erro) {
+        console.error(erro);
+        alert(erro.message || 'Não foi possível falar com a API. Ela está rodando?');
+      });
+  }
+  
+</script>
+
+</html>

@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap"
+    rel="stylesheet">
+  <title>Sense Noir · Visão geral do vinhedo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="logo" href="index.html">Sense Noir</a>
+      <nav aria-label="Principal">
+        <a href="index.html" class="on" aria-current="page">🏠 Visão geral</a>
+        <a href="sensor2.html">📍 Setores e sensores</a>
+        <a href="#">📊 Histórico</a>
+        <a href="#">🔔 Alertas <span class="badge-n">2</span></a>
+        <a href="#">⚙️ Configurações</a>
+      </nav>
+      <p class="tagline">Tecnologia a favor de vinhos melhores.</p>
+    </aside>
+    <main>
+      <header class="top">
+        <div>
+          <h1>Visão geral do vinhedo</h1>
+          <p class="meta">14 setores · 160 sensores · Atualizado em 21/10/2026 às 14:32</p>
+        </div>
+        <div class="tools"><button class="btn" type="button">Vinhedo Aurora ▾</button>
+          <p class="weather"><strong>22,4 °C</strong> Céu limpo</p>
+        </div>
+      </header>
+
+      <section class="kpis card" aria-label="Resumo dos setores">
+
+
+
+        </canvas>
+        <div class="kpi ok"><span class="ico">🍃</span>
+          <div>
+            <h2>Condições ideais</h2>
+            <p class="num"> 10 <small>setores</small></p>
+            <p class="sub">Dentro da faixa ideial para cultivo</p>
+          </div>
+        </div>
+        <div class="kpi warn"><span class="ico">!</span>
+          <div>
+            <h2>Atenção</h2>
+            <p class="num">3 <small>setores</small></p>
+            <p class="sub"> Setor 1 | Setor 12 | Setor 9</p>
+          </div>
+        </div>
+        <div class="kpi crit"><span class="ico">!</span>
+          <div>
+            <h2>Críticos</h2>
+            <p class="num">1 <small>setor</small></p>
+            <p class="sub"> Setor 2 - Fora da faixa ideal</p>
+          </div>
+        </div>
+        <div class="kpi none"><span class="ico">–</span>
+        </div>
+        <div class="kpi sensors">
+          <div>
+            <h2>Sensores ativos</h2>
+            <p class="num">159 <small>de 160</small></p>
+            <p>enviando dados</p><progress value="159" max="160"></progress>
+            <p class="sub">1 sensor sem sinal · Setor 4</p>
+          </div>
+        </div>
+      </section>
+      </section>
+
+      <section class="card">
+        <h2>Temperatura dos sensores</h2>
+        <div class="chart-box" style="height:260px;">
+          <canvas id="sensorTemperatura" width="600" height="260"></canvas>
+        </div>
+      </section>
+
+      <section class="row-charts">
+        <article class="card">
+          <h2>Risco fúngico <small>(últimas 24 h)</small></h2>
+          <div class="risk"><span class="ico ok">🍃</span>
+            <div>
+              <p class="risk-head"><strong>Médio</strong> <span>5 h</span></p><progress value="5" max="24"></progress>
+              <p class="sub">10 a 25 °C com umidade acima de 90%</p>
+            </div>
+          </div>
+          <div class="risk"><span class="ico none">☀️</span>
+            <div>
+              <p class="risk-head"><strong>Ótimo</strong> <span>0 h</span></p><progress value="0" max="24"></progress>
+              <p class="sub">Calor com umidade baixa</p>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <header class="card-head">
+            <div>
+              <h2>Temperatura do ar</h2>
+              <p class="sub">Média dos setores · últimas 24 h</p>
+            </div><span class="pill temp">Faixa ideal: 15 a 25 °C</span>
+          </header>
+          <div class="chart"><canvas id="chart-temp" role="img" aria-label="Temperatura média do ar nas últimas 24 h"
+              width="400" height="200"></canvas></div>
+        </article>
+        <article class="card">
+          <header class="card-head">
+            <div>
+              <h2>Umidade do ar</h2>
+              <p class="sub">Média dos setores · últimas 24 h</p>
+            </div><span class="pill hum">Faixa ideal: 60 a 80%</span>
+          </header>
+          <div class="chart"><canvas id="chart-hum" role="img" aria-label="Umidade média do ar nas últimas 24 h"
+              width="400" height="200"></canvas></div>
+        </article>
+      </section>
+
+      <section class="row-table">
+        <article class="card">
+          <h2>Setores monitorados</h2>
+          <p class="sub">Panorama dos setores nas últimas 24 horas</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Setor</th>
+                  <th>Temperatura</th>
+                  <th>Umidade</th>
+                  <th>Situação</th>
+                  <th>Últimas 24 h</th>
+                  <th>Última leitura</th>
+                </tr>
+              </thead>
+              <tbody id="sectors-body">
+                <tr class="r-crit">
+                  <th scope="row"><a href="sensor2.html">Setor 2</a></th>
+                  <td class="v-crit">31,2 °C</td>
+                  <td class="v-crit">92%</td>
+                  <td><span class="st crit">Crítico</span></td>
+                  <td>
+                    <div class="trend" data-v="oooooooooooaaaaacccccccc"></div>
+                  </td>
+                  <td>21/10 · 14:31</td>
+                </tr>
+                <tr>
+                  <th scope="row">Setor 1</th>
+                  <td>23,4 °C</td>
+                  <td class="v-warn">86%</td>
+                  <td><span class="st warn">Atenção</span></td>
+                  <td>
+                    <div class="trend" data-v="ooooooooooooooooaaaaaaaa"></div>
+                  </td>
+                  <td>21/10 · 14:32</td>
+                </tr>
+                <tr>
+                  <th scope="row">Setor 3</th>
+                  <td>22,1 °C</td>
+                  <td>74%</td>
+                  <td><span class="st ok">Ideal</span></td>
+                  <td>
+                    <div class="trend" data-v="ooooooooooooooooooaaaaaa"></div>
+                  </td>
+                  <td>21/10 · 14:31</td>
+                </tr>
+                <tr>
+                  <th scope="row">Setor 12</th>
+                  <td>23,8 °C</td>
+                  <td class="v-warn">88%</td>
+                  <td><span class="st warn">Atenção</span></td>
+                  <td>
+                    <div class="trend" data-v="ooooooooooooooaaaaaaaaaa"></div>
+                  </td>
+                  <td>21/10 · 14:30</td>
+                </tr>
+                <tr>
+                  <th scope="row">Setor 4</th>
+                  <td>—</td>
+                  <td>—</td>
+                  <td><span class="st none">Sem leitura</span></td>
+                  <td>
+                    <div class="trend" data-v="nnnnnnnn"></div>
+                  </td>
+                  <td>20/10 · 22:05</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <footer class="card-foot"><span class="sub">Mostrando 5 de 14 setores</span><a class="btn" href="#">Ver todos
+              os setores →</a></footer>
+        </article>
+        <article class="card legend">
+          <h2>Como ler os valores</h2>
+          <p class="sub">Temperatura e umidade do ar. Umidade alta por muito tempo aumenta o risco de fungos.</p>
+          <dl>
+            <div class="g ok">
+              <dt>Ideal</dt>
+              <dd>15 a 25 °C</dd>
+              <dd>60 a 80%</dd>
+            </div>
+            <div class="g warn">
+              <dt>Atenção</dt>
+              <dd>10 a 15 ou 25 a 30 °C</dd>
+              <dd>50 a 60% ou 80 a 90%</dd>
+            </div>
+            <div class="g crit">
+              <dt>Crítico</dt>
+              <dd>&lt; 10 ou &gt; 30 °C</dd>
+              <dd>&lt; 50% ou &gt; 90%</dd>
+            </div>
+            <div class="g none">
+              <dt>Sem leitura</dt>
+              <dd>Sem dados recentes</dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+
+      <section class="row-bottom">
+        <article class="card">
+          <h2>Condições ambientais <small>(últimas 24 h)</small></h2>
+          <div class="stats">
+            <div>
+              <p class="sub">Temp. máx.</p>
+              <p class="big crit">31,2 °C</p>
+            </div>
+            <div>
+              <p class="sub">Temp. mín.</p>
+              <p class="big temp">14,8 °C</p>
+            </div>
+            <div>
+              <p class="sub">Umid. máx.</p>
+              <p class="big hum">92%</p>
+            </div>
+            <div>
+              <p class="sub">Umid. mín.</p>
+              <p class="big hum">62%</p>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <h2>Rede de sensores</h2>
+          <p class="sub">Cobertura e comunicação</p>
+          <p class="num">159 <small>de 160</small></p>
+          <p>enviando dados</p><progress value="159" max="160"></progress>
+          <p class="sub">1 sensor sem sinal · Setor 4</p>
+        </article>
+      </section>
+    </main>
+  </div>
+  <div id="dashboard-empty" class="dashboard-empty" style="display:none;">
+    <p>Não há vinhedos configurados para esta conta. <a href="../cadastro.html">Cadastre um vinhedo</a> para visualizar gráficos.</p>
+  </div>
+  <script>document.querySelectorAll('.trend').forEach(t => t.innerHTML = [...t.dataset.v].map(c => `<i class="${c}"></i>`).join(''))</script>
+
+
+  <!-- Chart.js CDN - deve ser carregado antes dos scripts que o utilizam -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+
+  <!-- Os graficos de temperatura e umidade da visao geral (inline) -->
+  <script>
+// inlined dashboard.js
+/* START inlined dashboard.js */
+// dashboard.js - moved from inline script in public/dashboard/index.html
+// Functions used by dashboard pages: buscarResumoVinhedo, buscarSetoresVinhedo, buscarMediasVinhedo, renderizarGrafico*, carregarVisaoGeralVinhedo
+// (Copied code)
+function buscarResumoVinhedo(idVinhedo) {
+    return fetch(`/dashboard/resumo/${idVinhedo}`)
+        .then(function (resposta) {
+            if (resposta.ok) {
+                return resposta.json();
+            }
+            throw new Error("Erro ao buscar o resumo do vinhedo");
+        });
+}
+
+function buscarSetoresVinhedo(idVinhedo) {
+    return fetch(`/dashboard/setores/${idVinhedo}`)
+        .then(function (resposta) {
+            if (resposta.ok) {
+                return resposta.json();
+            }
+            throw new Error("Erro ao buscar os setores do vinhedo");
+        });
+}
+
+function buscarMediasVinhedo(idVinhedo) {
+    console.log('[dashboard] buscarMediasVinhedo ->', idVinhedo);
+    return fetch(`/dashboard/medias/${idVinhedo}`)
+        .then(function (resposta) {
+            console.log('[dashboard] medias status', resposta.status);
+            return resposta.clone().text().then(function(txt){
+                console.log('[dashboard] medias body:', txt);
+                try { return JSON.parse(txt || '[]'); } catch(e){ console.error('[dashboard] medias json parse failed'); throw e; }
+            });
+        });
+}
+
+function buscarAlertasVinhedo(idVinhedo) {
+    return fetch(`/dashboard/alertas/abertas/${idVinhedo}`)
+        .then(function (resposta) {
+            if (resposta.ok) {
+                return resposta.json();
+            }
+            throw new Error("Erro ao buscar os alertas abertos");
+        });
+}
+
+function renderizarResumoVinhedo(resumo, setores, nomeVinhedo) {
+    var meta = document.querySelector(".meta");
+    if (meta) {
+        meta.innerHTML = resumo.total_setores + " setores · " + resumo.total_sensores + " sensores · Atualizado em " + new Date(resumo.ultima_atualizacao).toLocaleString("pt-BR");
+    }
+
+    var btnVinhedo = document.querySelector(".tools .btn");
+    if (btnVinhedo) {
+        btnVinhedo.innerHTML = nomeVinhedo || "";
+    }
+
+    var kpiIdeal = document.querySelector(".kpi.ok");
+    if (kpiIdeal) {
+        kpiIdeal.querySelector(".num").innerHTML = resumo.setores_ideais + " <small>setores</small>";
+        kpiIdeal.querySelector(".sub").innerHTML = "Dentro da faixa ideal para cultivo";
+    }
+
+    var kpiAtencao = document.querySelector(".kpi.warn");
+    if (kpiAtencao) {
+        kpiAtencao.querySelector(".num").innerHTML = resumo.setores_atencao + " <small>setores</small>";
+        var nomesAtencao = (setores || []).filter(function (item) {
+            return item.situacao === "Atenção";
+        }).map(function (item) { return item.nome_setor; });
+        kpiAtencao.querySelector(".sub").innerHTML = nomesAtencao.length > 0
+            ? nomesAtencao.join(" | ")
+            : "Nenhum setor em atenção";
+    }
+
+    var kpiCritico = document.querySelector(".kpi.crit");
+    if (kpiCritico) {
+        kpiCritico.querySelector(".num").innerHTML = resumo.setores_criticos + " <small>setor</small>";
+        var nomesCriticos = (setores || []).filter(function (item) {
+            return item.situacao === "Crítico";
+        }).map(function (item) { return item.nome_setor; });
+        kpiCritico.querySelector(".sub").innerHTML = nomesCriticos.length > 0
+            ? nomesCriticos.join(" - ") + " - Fora da faixa ideal"
+            : "Nenhum setor crítico";
+    }
+
+    var kpiSensores = document.querySelector(".kpi.sensors");
+    if (kpiSensores) {
+        kpiSensores.querySelector(".num").innerHTML = resumo.sensores_enviando + " <small>de " + resumo.total_sensores + "</small>";
+        kpiSensores.querySelector(".sub").innerHTML = (resumo.total_sensores - resumo.sensores_enviando) + " sensor(es) sem sinal";
+    }
+}
+
+function renderizarSetoresTabela(setores, tbodyId) {
+    var tbody = document.getElementById(tbodyId);
+    if (!tbody) return;
+
+    tbody.innerHTML = "";
+
+    (setores || []).forEach(function (setor) {
+        var linha = document.createElement("tr");
+
+        var nomeSetor = document.createElement("th");
+        nomeSetor.scope = "row";
+        nomeSetor.innerHTML = '<a href="sensor2.html">' + setor.nome_setor + "</a>";
+
+        var temperatura = document.createElement("td");
+        temperatura.innerHTML = setor.temperatura_media === null || setor.temperatura_media === undefined
+            ? "-"
+            : Number(setor.temperatura_media).toFixed(1) + " °C";
+
+        var umidade = document.createElement("td");
+        umidade.innerHTML = setor.umidade_media === null || setor.umidade_media === undefined
+            ? "-"
+            : Number(setor.umidade_media).toFixed(0) + "%";
+
+        var situacao = document.createElement("td");
+        situacao.innerHTML = '<span class="st ' + setor.situacao.toLowerCase().replace(" ", "-") + '">' + setor.situacao + "</span>";
+
+        var ultimaLeitura = document.createElement("td");
+        ultimaLeitura.innerHTML = setor.ultima_leitura
+            ? new Date(setor.ultima_leitura).toLocaleString("pt-BR")
+            : "-";
+
+        linha.appendChild(nomeSetor);
+        linha.appendChild(temperatura);
+        linha.appendChild(umidade);
+        linha.appendChild(situacao);
+        linha.appendChild(ultimaLeitura);
+
+        tbody.appendChild(linha);
+    });
+}
+
+function renderizarGraficoTemperatura(medias, canvasId) {
+    var ctx = document.getElementById(canvasId);
+    if (!ctx) return;
+    // garantir que gráfico anterior seja destruído antes de recriar
+    window.__charts = window.__charts || {};
+    if (window.__charts[canvasId]) {
+        try { window.__charts[canvasId].destroy(); } catch(e) { console.warn('erro ao destruir chart existente', e); }
+        delete window.__charts[canvasId];
+    }
+
+    var labels = [];
+    var dadosTemperatura = [];
+
+    (medias || []).forEach(function (item) {
+        labels.push(item.hora);
+        dadosTemperatura.push(Number(item.temperatura_media));
+    });
+    var chart = new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: "Temperatura (°C)",
+                    data: dadosTemperatura,
+                    borderColor: "rgb(199, 52, 52)",
+                    backgroundColor: "rgba(199, 52, 52, 0.15)",
+                    fill: true,
+                    tension: 0.35
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { title: { display: true, text: "°C" } }
+            }
+        }
+    });
+    window.__charts[canvasId] = chart;
+}
+
+function renderizarGraficoUmidade(medias, canvasId) {
+    var ctx = document.getElementById(canvasId);
+    if (!ctx) return;
+    window.__charts = window.__charts || {};
+    if (window.__charts[canvasId]) {
+        try { window.__charts[canvasId].destroy(); } catch(e) { console.warn('erro ao destruir chart existente', e); }
+        delete window.__charts[canvasId];
+    }
+
+    var labels = [];
+    var dadosUmidade = [];
+
+    (medias || []).forEach(function (item) {
+        labels.push(item.hora);
+        dadosUmidade.push(Number(item.umidade_media));
+    });
+
+    var chart = new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: "Umidade (%)",
+                    data: dadosUmidade,
+                    borderColor: "#1f7a8c",
+                    backgroundColor: "rgba(31, 122, 140, 0.12)",
+                    fill: true,
+                    tension: 0.3
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { title: { display: true, text: "%" } }
+            }
+        }
+    });
+    window.__charts[canvasId] = chart;
+}
+
+function renderizarStats(medias) {
+    if (!medias || medias.length === 0) return;
+
+    var maxTemp = -Infinity;
+    var minTemp = Infinity;
+    var maxUmidade = -Infinity;
+    var minUmidade = Infinity;
+
+    (medias || []).forEach(function (item) {
+        var temperatura = Number(item.temperatura_media);
+        var umidade = Number(item.umidade_media);
+        if (temperatura > maxTemp) maxTemp = temperatura;
+        if (temperatura < minTemp) minTemp = temperatura;
+        if (umidade > maxUmidade) maxUmidade = umidade;
+        if (umidade < minUmidade) minUmidade = umidade;
+    });
+
+    var stats = document.querySelector(".stats");
+    if (!stats) return;
+
+    var valores = stats.querySelectorAll(".big");
+    if (valores.length > 0) valores[0].innerHTML = maxTemp.toFixed(1) + " °C";
+    if (valores.length > 1) valores[1].innerHTML = minTemp.toFixed(1) + " °C";
+    if (valores.length > 2) valores[2].innerHTML = maxUmidade.toFixed(0) + "%";
+    if (valores.length > 3) valores[3].innerHTML = minUmidade.toFixed(0) + "%";
+}
+
+function carregarVisaoGeralVinhedo() {
+    var aquarios = [];
+    try {
+        aquarios = JSON.parse(sessionStorage.AQUARIOS) || [];
+    } catch (erro) {
+        aquarios = [];
+    }
+
+    if (!aquarios.length) return;
+
+    var idVinhedo = aquarios[0].id;
+
+    Promise.all([
+        buscarResumoVinhedo(idVinhedo),
+        buscarSetoresVinhedo(idVinhedo),
+        buscarMediasVinhedo(idVinhedo)
+    ])
+        .then(function (resultados) {
+            renderizarResumoVinhedo(resultados[0][0], resultados[1], aquarios[0].nome);
+            renderizarSetoresTabela(resultados[1], "sectors-body");
+
+            var medias = resultados[2];
+            if (medias.length > 0) {
+                renderizarGraficoTemperatura(medias, "sensorTemperatura");
+                renderizarGraficoTemperatura(medias, "chart-temp");
+                renderizarGraficoUmidade(medias, "chart-hum");
+                renderizarStats(medias);
+            }
+        })
+        .catch(function (erro) {
+            console.error("Erro ao carregar a visao geral: ", erro);
+        });
+}
+
+if (typeof window !== "undefined") {
+    document.addEventListener("DOMContentLoaded", function () {
+        if (document.getElementById("sectors-body") || document.querySelector(".kpi.ok")) {
+            var aquarios = [];
+            try { aquarios = JSON.parse(sessionStorage.AQUARIOS || '[]') || []; } catch(e){ aquarios = []; }
+            if (!aquarios.length) {
+                console.warn('[dashboard] Nenhum vinhedo em sessionStorage; não carregando visão geral');
+                var el = document.getElementById('dashboard-empty'); if (el) el.style.display = '';
+                return;
+            }
+            carregarVisaoGeralVinhedo();
+        }
+    });
+}
+
+/* END inlined dashboard.js */
+  </script>
+</body>
+
+</html>
+
+<script>
+function buscarResumoVinhedo(idVinhedo) {
+    return fetch(`/dashboard/resumo/${idVinhedo}`)
+        .then(function (resposta) {
+            if (resposta.ok) {
+                return resposta.json();
+            }
+            throw new Error("Erro ao buscar o resumo do vinhedo");
+        });
+}
+
+function buscarSetoresVinhedo(idVinhedo) {
+    return fetch(`/dashboard/setores/${idVinhedo}`)
+        .then(function (resposta) {
+            if (resposta.ok) {
+                return resposta.json();
+            }
+            throw new Error("Erro ao buscar os setores do vinhedo");
+        });
+}
+
+function buscarMediasVinhedo(idVinhedo) {
+    console.log('[dashboard] buscarMediasVinhedo ->', idVinhedo);
+    return fetch(`/dashboard/medias/${idVinhedo}`)
+        .then(function (resposta) {
+            console.log('[dashboard] medias status', resposta.status);
+            return resposta.clone().text().then(function(txt){
+                console.log('[dashboard] medias body:', txt);
+                try { return JSON.parse(txt || '[]'); } catch(e){ console.error('[dashboard] medias json parse failed'); throw e; }
+            });
+        });
+}
+
+function buscarAlertasVinhedo(idVinhedo) {
+    return fetch(`/dashboard/alertas/abertas/${idVinhedo}`)
+        .then(function (resposta) {
+            if (resposta.ok) {
+                return resposta.json();
+            }
+            throw new Error("Erro ao buscar os alertas abertos");
+        });
+}
+
+function renderizarResumoVinhedo(resumo, setores, nomeVinhedo) {
+    var meta = document.querySelector(".meta");
+    if (meta) {
+        meta.innerHTML = resumo.total_setores + " setores · " + resumo.total_sensores + " sensores · Atualizado em " + new Date(resumo.ultima_atualizacao).toLocaleString("pt-BR");
+    }
+
+    var btnVinhedo = document.querySelector(".tools .btn");
+    if (btnVinhedo) {
+        btnVinhedo.innerHTML = nomeVinhedo || "";
+    }
+
+    var kpiIdeal = document.querySelector(".kpi.ok");
+    if (kpiIdeal) {
+        kpiIdeal.querySelector(".num").innerHTML = resumo.setores_ideais + " <small>setores</small>";
+        kpiIdeal.querySelector(".sub").innerHTML = "Dentro da faixa ideal para cultivo";
+    }
+
+    var kpiAtencao = document.querySelector(".kpi.warn");
+    if (kpiAtencao) {
+        kpiAtencao.querySelector(".num").innerHTML = resumo.setores_atencao + " <small>setores</small>";
+        var nomesAtencao = (setores || []).filter(function (item) {
+            return item.situacao === "Atenção";
+        }).map(function (item) { return item.nome_setor; });
+        kpiAtencao.querySelector(".sub").innerHTML = nomesAtencao.length > 0
+            ? nomesAtencao.join(" | ")
+            : "Nenhum setor em atenção";
+    }
+
+    var kpiCritico = document.querySelector(".kpi.crit");
+    if (kpiCritico) {
+        kpiCritico.querySelector(".num").innerHTML = resumo.setores_criticos + " <small>setor</small>";
+        var nomesCriticos = (setores || []).filter(function (item) {
+            return item.situacao === "Crítico";
+        }).map(function (item) { return item.nome_setor; });
+        kpiCritico.querySelector(".sub").innerHTML = nomesCriticos.length > 0
+            ? nomesCriticos.join(" - ") + " - Fora da faixa ideal"
+            : "Nenhum setor crítico";
+    }
+
+    var kpiSensores = document.querySelector(".kpi.sensors");
+    if (kpiSensores) {
+        kpiSensores.querySelector(".num").innerHTML = resumo.sensores_enviando + " <small>de " + resumo.total_sensores + "</small>";
+        kpiSensores.querySelector(".sub").innerHTML = (resumo.total_sensores - resumo.sensores_enviando) + " sensor(es) sem sinal";
+    }
+}
+
+function renderizarSetoresTabela(setores, tbodyId) {
+    var tbody = document.getElementById(tbodyId);
+    if (!tbody) return;
+
+    tbody.innerHTML = "";
+
+    (setores || []).forEach(function (setor) {
+        var linha = document.createElement("tr");
+
+        var nomeSetor = document.createElement("th");
+        nomeSetor.scope = "row";
+        nomeSetor.innerHTML = '<a href="sensor2.html">' + setor.nome_setor + "</a>";
+
+        var temperatura = document.createElement("td");
+        temperatura.innerHTML = setor.temperatura_media === null || setor.temperatura_media === undefined
+            ? "-"
+            : Number(setor.temperatura_media).toFixed(1) + " °C";
+
+        var umidade = document.createElement("td");
+        umidade.innerHTML = setor.umidade_media === null || setor.umidade_media === undefined
+            ? "-"
+            : Number(setor.umidade_media).toFixed(0) + "%";
+
+        var situacao = document.createElement("td");
+        situacao.innerHTML = '<span class="st ' + setor.situacao.toLowerCase().replace(" ", "-") + '">' + setor.situacao + "</span>";
+
+        var ultimaLeitura = document.createElement("td");
+        ultimaLeitura.innerHTML = setor.ultima_leitura
+            ? new Date(setor.ultima_leitura).toLocaleString("pt-BR")
+            : "-";
+
+        linha.appendChild(nomeSetor);
+        linha.appendChild(temperatura);
+        linha.appendChild(umidade);
+        linha.appendChild(situacao);
+        linha.appendChild(ultimaLeitura);
+
+        tbody.appendChild(linha);
+    });
+}
+
+function renderizarGraficoTemperatura(medias, canvasId) {
+    var ctx = document.getElementById(canvasId);
+    if (!ctx) return;
+    // garantir que gráfico anterior seja destruído antes de recriar
+    window.__charts = window.__charts || {};
+    if (window.__charts[canvasId]) {
+        try { window.__charts[canvasId].destroy(); } catch(e) { console.warn('erro ao destruir chart existente', e); }
+        delete window.__charts[canvasId];
+    }
+
+    var labels = [];
+    var dadosTemperatura = [];
+
+    (medias || []).forEach(function (item) {
+        labels.push(item.hora);
+        dadosTemperatura.push(Number(item.temperatura_media));
+    });
+    var chart = new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: "Temperatura (°C)",
+                    data: dadosTemperatura,
+                    borderColor: "rgb(199, 52, 52)",
+                    backgroundColor: "rgba(199, 52, 52, 0.15)",
+                    fill: true,
+                    tension: 0.35
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { title: { display: true, text: "°C" } }
+            }
+        }
+    });
+    window.__charts[canvasId] = chart;
+}
+
+function renderizarGraficoUmidade(medias, canvasId) {
+    var ctx = document.getElementById(canvasId);
+    if (!ctx) return;
+    window.__charts = window.__charts || {};
+    if (window.__charts[canvasId]) {
+        try { window.__charts[canvasId].destroy(); } catch(e) { console.warn('erro ao destruir chart existente', e); }
+        delete window.__charts[canvasId];
+    }
+
+    var labels = [];
+    var dadosUmidade = [];
+
+    (medias || []).forEach(function (item) {
+        labels.push(item.hora);
+        dadosUmidade.push(Number(item.umidade_media));
+    });
+
+    var chart = new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: "Umidade (%)",
+                    data: dadosUmidade,
+                    borderColor: "#1f7a8c",
+                    backgroundColor: "rgba(31, 122, 140, 0.12)",
+                    fill: true,
+                    tension: 0.3
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { title: { display: true, text: "%" } }
+            }
+        }
+    });
+    window.__charts[canvasId] = chart;
+}
+
+function renderizarStats(medias) {
+    if (!medias || medias.length === 0) return;
+
+    var maxTemp = -Infinity;
+    var minTemp = Infinity;
+    var maxUmidade = -Infinity;
+    var minUmidade = Infinity;
+
+    (medias || []).forEach(function (item) {
+        var temperatura = Number(item.temperatura_media);
+        var umidade = Number(item.umidade_media);
+        if (temperatura > maxTemp) maxTemp = temperatura;
+        if (temperatura < minTemp) minTemp = temperatura;
+        if (umidade > maxUmidade) maxUmidade = umidade;
+        if (umidade < minUmidade) minUmidade = umidade;
+    });
+
+    var stats = document.querySelector(".stats");
+    if (!stats) return;
+
+    var valores = stats.querySelectorAll(".big");
+    if (valores.length > 0) valores[0].innerHTML = maxTemp.toFixed(1) + " °C";
+    if (valores.length > 1) valores[1].innerHTML = minTemp.toFixed(1) + " °C";
+    if (valores.length > 2) valores[2].innerHTML = maxUmidade.toFixed(0) + "%";
+    if (valores.length > 3) valores[3].innerHTML = minUmidade.toFixed(0) + "%";
+}
+
+function carregarVisaoGeralVinhedo() {
+    var aquarios = [];
+    try {
+        aquarios = JSON.parse(sessionStorage.AQUARIOS) || [];
+    } catch (erro) {
+        aquarios = [];
+    }
+
+    if (!aquarios.length) return;
+
+    var idVinhedo = aquarios[0].id;
+
+    Promise.all([
+        buscarResumoVinhedo(idVinhedo),
+        buscarSetoresVinhedo(idVinhedo),
+        buscarMediasVinhedo(idVinhedo)
+    ])
+        .then(function (resultados) {
+            renderizarResumoVinhedo(resultados[0][0], resultados[1], aquarios[0].nome);
+            renderizarSetoresTabela(resultados[1], "sectors-body");
+
+            var medias = resultados[2];
+            if (medias.length > 0) {
+                renderizarGraficoTemperatura(medias, "sensorTemperatura");
+                renderizarGraficoTemperatura(medias, "chart-temp");
+                renderizarGraficoUmidade(medias, "chart-hum");
+                renderizarStats(medias);
+            }
+        })
+        .catch(function (erro) {
+            console.error("Erro ao carregar a visao geral: ", erro);
+        });
+}
+
+if (typeof window !== "undefined") {
+    document.addEventListener("DOMContentLoaded", function () {
+        if (document.getElementById("sectors-body") || document.querySelector(".kpi.ok")) {
+            var aquarios = [];
+            try { aquarios = JSON.parse(sessionStorage.AQUARIOS || '[]') || []; } catch(e){ aquarios = []; }
+            if (!aquarios.length) {
+                console.warn('[dashboard] Nenhum vinhedo em sessionStorage; não carregando visão geral');
+                var el = document.getElementById('dashboard-empty'); if (el) el.style.display = '';
+                return;
+            }
+            carregarVisaoGeralVinhedo();
+        }
+    });
+}
+
+</script>

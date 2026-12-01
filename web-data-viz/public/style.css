@@ -1,0 +1,348 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 110px 20px 40px;
+    box-sizing: border-box;
+    background-image: url("vinhedo 5.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.card {
+    font-family: 'Cormorant Garamond', sans-serif;
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+    padding: 28px 30px;
+    border-radius: 20px;
+    background: linear-gradient(70deg, #21191a, #21191a);
+    border: 2px solid #b89a63;
+    border-color: rgba(219, 174, 56, 0.5);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+}
+
+.card h2 {
+    display: flex;
+    justify-content: center;
+    margin: 0 0 5px 0;
+    color: #b89a63;
+    font-size: 42px;
+    text-align: center;
+}
+
+/* Texto pequeno acima do título (ex.: "Etapa 1 de 3") */
+.etapa {
+    display: block;
+    text-align: center;
+    margin-bottom: 8px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: rgba(184, 154, 99, 0.85);
+}
+
+/* Frase que explica o que a tela faz */
+.subtitulo {
+    margin: 0;
+    text-align: center;
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(243, 235, 211, 0.75);
+}
+
+#exibir {
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    text-align: center;
+    margin: 0 0 5px 0;
+}
+
+/* Rótulo + campo + dica */
+.grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rotulo {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #F3EBD3;
+}
+
+.dica {
+    margin: 0;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    line-height: 1.5;
+    color: rgba(243, 235, 211, 0.6);
+}
+
+/* Caixa de destaque para informações importantes (ex.: origem do código) */
+.dica.destaque {
+    padding: 8px 12px;
+    border-left: 2px solid #b89a63;
+    border-radius: 4px;
+    background: rgba(184, 154, 99, 0.1);
+    color: rgba(243, 235, 211, 0.85);
+}
+
+.campo {
+    display: flex;
+    align-items: center;
+    padding: 13px 16px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(219, 174, 56, 0.5);
+}
+
+.campo:focus-within {
+    border-color: #b89a63;
+}
+
+.icone {
+    margin-right: 10px;
+    font-size: 14px;
+    filter: grayscale(1) brightness(3);
+}
+
+.campo input {
+    flex: 1;
+    padding: 4px 6px;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    outline: none;
+    color: #F3EBD3;
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+}
+
+.campo input::placeholder {
+    color: rgba(243, 235, 211, 0.45);
+}
+
+/* Mensagem de erro dentro da tela (no lugar do alert) */
+.msg-erro {
+    display: none;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(214, 90, 90, 0.6);
+    background: rgba(214, 90, 90, 0.12);
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #f0b4b4;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #6d2029;
+    border-radius: 99px;
+    background: #4a111b;
+    color: #F3EBD3;
+    font-family: 'Manrope', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #571420;
+}
+
+button.secundario {
+    background: transparent;
+    border-color: rgba(184, 154, 99, 0.6);
+    color: #b89a63;
+}
+
+button.secundario:hover {
+    background: rgba(184, 154, 99, 0.12);
+}
+
+/* Botões grandes de escolha (tela "Empresa") */
+button.opcao {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    text-align: left;
+}
+
+button.opcao strong {
+    font-size: 14px;
+}
+
+button.opcao span {
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(243, 235, 211, 0.7);
+}
+
+/* Link de apoio embaixo do card */
+.link-apoio {
+    margin: 0;
+    text-align: center;
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    color: rgba(243, 235, 211, 0.65);
+}
+
+.link-apoio a {
+    color: #b89a63;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link-apoio a:hover {
+    text-decoration: underline;
+}
+
+/* Código da empresa gerado após criar a empresa */
+.codigo-box {
+    padding: 14px;
+    border: 1px dashed #b89a63;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.35);
+    text-align: center;
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: #b89a63;
+}
+
+@media (max-width: 480px) {
+    .card {
+        padding: 22px 18px;
+    }
+
+    .card h2 {
+        font-size: 34px;
+    }
+}
+
+
+/* Navbar compartilhada (mesmo visual do index.html) para as telas de login e cadastro */
+
+.header,
+.header * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 99;
+    border-bottom: 1px solid #594A37;
+}
+
+.header section {
+    font-family: 'Manrope', sans-serif;
+    background-color: #111113;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 30px;
+}
+
+.header a {
+    text-decoration: none;
+    color: #d5cdc2;
+}
+
+.header p {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    color: #C6A56B;
+    margin: 0;
+    line-height: 1;
+}
+
+.header small {
+    display: block;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 0.1rem;
+    color: #C6A56B;
+}
+
+.header a:hover {
+    color: #C6A56B;
+}
+
+.nav {
+    display: flex;
+    gap: 24px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+}
+
+.nav-acesso {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-acesso a {
+    padding: 10px 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.nav-acesso .cad {
+    background-color: #306044;
+}
+
+.nav-acesso .log {
+    background-color: transparent;
+    border: 1px solid #C6A56B;
+}
+
+/* Página atual: botão preenchido para o usuário saber onde está */
+.nav-acesso a[aria-current="page"] {
+    background-color: #C6A56B;
+    border-color: #C6A56B;
+    color: #111113;
+}
+
+@media (max-width: 900px) {
+    .nav {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .header section {
+        padding: 14px 16px;
+    }
+
+    .nav-acesso a {
+        padding: 8px 12px;
+    }
+}

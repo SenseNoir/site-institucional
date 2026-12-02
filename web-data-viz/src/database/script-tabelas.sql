@@ -2,6 +2,10 @@ DROP DATABASE IF EXISTS SenseNoir;
 CREATE DATABASE SenseNoir;
 USE SenseNoir;
 
+
+
+
+
 -- ===================================================================================================================================
 -- CRIAÇÃO DAS TABELAS
 -- ===================================================================================================================================
@@ -11,7 +15,6 @@ CREATE TABLE empresa (
     nome_empresa VARCHAR(70) NOT NULL,
     cnpj_empresa CHAR(18) NOT NULL UNIQUE,
     codigo_cadastro VARCHAR(20) NOT NULL UNIQUE,
-    area_hectares DECIMAL(6,2),
     dt_cadastro DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -33,6 +36,7 @@ CREATE TABLE vinhedo (
     nome_vinhedo VARCHAR(70) NOT NULL,
     cidade VARCHAR(60),
     uf CHAR(2),
+    qtd_setores INT NOT NULL,
     CONSTRAINT ct_fk_vinhedo_empresa FOREIGN KEY (fk_empresa) REFERENCES empresa(id_empresa)
 );
 
@@ -87,14 +91,14 @@ CREATE TABLE aviso (
 -- INSERT'S
 -- ===================================================================================================================================
 
-INSERT INTO empresa (nome_empresa, cnpj_empresa, codigo_cadastro, area_hectares) VALUES
-('Vinícola Vale Verde', '24.999.432/0001-16', 'VVV-2026-01', 18.50),
-('Quinta do Sol Vinhos Finos', '09.239.557/0001-54', 'QSV-2026-02', 22.00),
-('Adega Serrana', '15.053.665/0001-30', 'ADS-2026-03', 30.00),
-('Vinhedos de Altitude', '86.475.320/0001-13', 'VDA-2026-04', 28.00),
-('Espumantes Dom Bosco', '57.646.469/0001-10', 'EDB-2026-05', 20.00),
-('Cantina Rota das Uvas', '65.753.786/0001-63', 'CRU-2026-06', 20.00),
-('Terroir dos Pampas', '12.147.968/0001-24', 'TDP-2026-07', 25.00);
+INSERT INTO empresa (nome_empresa, cnpj_empresa, codigo_cadastro) VALUES
+('Vinícola Vale Verde', '24.999.432/0001-16', 'VVV-2026-01'),
+('Quinta do Sol Vinhos Finos', '09.239.557/0001-54', 'QSV-2026-02'),
+('Adega Serrana', '15.053.665/0001-30', 'ADS-2026-03'),
+('Vinhedos de Altitude', '86.475.320/0001-13', 'VDA-2026-04'),
+('Espumantes Dom Bosco', '57.646.469/0001-10', 'EDB-2026-05'),
+('Cantina Rota das Uvas', '65.753.786/0001-63', 'CRU-2026-06'),
+('Terroir dos Pampas', '12.147.968/0001-24', 'TDP-2026-07');
 
 INSERT INTO usuario (fk_empresa, nome_usuario, email, cpf, senha, ativo) VALUES
 (1, 'Marina Costa', 'marina.costa@valeverdevinhos.com', '12345678976', 'Mc@2026vv', 1),
@@ -104,14 +108,14 @@ INSERT INTO usuario (fk_empresa, nome_usuario, email, cpf, senha, ativo) VALUES
 (4, 'Camila Duarte', 'camila.duarte@vinhedosdealtitude.com', '21345678909', 'Cd_alt09', 1),
 (6, 'Bruno Salles', 'bruno.salles@rotadasuvas.com', '12999890900', 'Bs#rota26', 1);
 
-INSERT INTO vinhedo (fk_empresa, nome_vinhedo, cidade, uf) VALUES
-(1, 'Vinhedo Vale Verde', 'Bento Gonçalves', 'RS'),
-(2, 'Vinhedo Quinta do Sol', 'Garibaldi', 'RS'),
-(3, 'Vinhedo Serrana', 'Farroupilha', 'RS'),
-(4, 'Vinhedo Aurora', 'São Joaquim', 'SC'),
-(5, 'Vinhedo Dom Bosco', 'Flores da Cunha', 'RS'),
-(6, 'Vinhedo Rota das Uvas', 'Caxias do Sul', 'RS'),
-(7, 'Vinhedo Pampas', 'Santana do Livramento', 'RS');
+INSERT INTO vinhedo (fk_empresa, nome_vinhedo, cidade, uf, qtd_setores) VALUES
+(1, 'Vinhedo Vale Verde', 'Bento Gonçalves', 'RS', 10),
+(2, 'Vinhedo Quinta do Sol', 'Garibaldi', 'RS', 6),
+(3, 'Vinhedo Serrana', 'Farroupilha', 'RS', 11),
+(4, 'Vinhedo Aurora', 'São Joaquim', 'SC', 30),
+(5, 'Vinhedo Dom Bosco', 'Flores da Cunha', 'RS', 4),
+(6, 'Vinhedo Rota das Uvas', 'Caxias do Sul', 'RS', 35),
+(7, 'Vinhedo Pampas', 'Santana do Livramento', 'RS', 17);
 
 INSERT INTO setor (fk_vinhedo, nome_setor) VALUES
 (1, 'Setor 1'), (1, 'Setor 2'), (1, 'Setor 3'), (1, 'Setor 4'),

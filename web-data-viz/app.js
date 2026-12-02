@@ -23,7 +23,7 @@ var dashboardRouter = require("./src/routes/dashboard");
 var aquariosRouter = require("./src/routes/aquarios");
 var empresasRouter = require("./src/routes/empresas");
 var registroRouter = require("./src/routes/registro");
-var debugRouter = require("./src/routes/debug");
+
 
 app.use(express.json());
 // aceitar também dados de formulários (application/x-www-form-urlencoded)
@@ -41,9 +41,8 @@ app.use("/aquarios", aquariosRouter);
 app.use("/empresas", empresasRouter);
 app.use("/registro", registroRouter);
 // somente habilitar rotas de debug em desenvolvimento
-if (process.env.AMBIENTE_PROCESSO === 'desenvolvimento') {
-    app.use('/debug', debugRouter);
-}
+
+
 
 // Middleware para capturar erros de JSON inválido (body-parser)
 app.use(function (err, req, res, next) {

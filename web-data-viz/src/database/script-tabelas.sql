@@ -1,4 +1,4 @@
-DROP DATABASE IF EXISTS SenseNoir;
+
 CREATE DATABASE SenseNoir;
 USE SenseNoir;
 
@@ -14,7 +14,6 @@ CREATE TABLE empresa (
     id_empresa INT PRIMARY KEY AUTO_INCREMENT,
     nome_empresa VARCHAR(70) NOT NULL,
     cnpj_empresa CHAR(18) NOT NULL UNIQUE,
-    codigo_cadastro VARCHAR(20) NOT NULL UNIQUE,
     dt_cadastro DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -91,14 +90,14 @@ CREATE TABLE aviso (
 -- INSERT'S
 -- ===================================================================================================================================
 
-INSERT INTO empresa (nome_empresa, cnpj_empresa, codigo_cadastro) VALUES
-('Vinícola Vale Verde', '24.999.432/0001-16', 'VVV-2026-01'),
-('Quinta do Sol Vinhos Finos', '09.239.557/0001-54', 'QSV-2026-02'),
-('Adega Serrana', '15.053.665/0001-30', 'ADS-2026-03'),
-('Vinhedos de Altitude', '86.475.320/0001-13', 'VDA-2026-04'),
-('Espumantes Dom Bosco', '57.646.469/0001-10', 'EDB-2026-05'),
-('Cantina Rota das Uvas', '65.753.786/0001-63', 'CRU-2026-06'),
-('Terroir dos Pampas', '12.147.968/0001-24', 'TDP-2026-07');
+INSERT INTO empresa (nome_empresa, cnpj_empresa) VALUES
+('Vinícola Vale Verde', '24.999.432/0001-16'),
+('Quinta do Sol Vinhos Finos', '09.239.557/0001-54'),
+('Adega Serrana', '15.053.665/0001-30'),
+('Vinhedos de Altitude', '86.475.320/0001-13'),
+('Espumantes Dom Bosco', '57.646.469/0001-10'),
+('Cantina Rota das Uvas', '65.753.786/0001-63'),
+('Terroir dos Pampas', '12.147.968/0001-24');
 
 INSERT INTO usuario (fk_empresa, nome_usuario, email, cpf, senha, ativo) VALUES
 (1, 'Marina Costa', 'marina.costa@valeverdevinhos.com', '12345678976', 'Mc@2026vv', 1),
@@ -356,15 +355,37 @@ ORDER BY dt_registro DESC
 LIMIT 4;
 
 -- ===================================================================================================================================
--- CADASTRO SEM ERRO DE FK: o INSERT ... SELECT acha o id sozinho pelo código da empresa / número de série
+-- CADASTRO SEM ERRO DE FK: o INSERT ... SELECT acha o id sozinho pelo número de série
 -- ===================================================================================================================================
-
-INSERT INTO usuario (fk_empresa, nome_usuario, email, senha, cpf)
-SELECT id_empresa, 'Teste da API', 'teste@api.com', 'senha123', '11122233344'
-FROM empresa
-WHERE codigo_cadastro = 'VDA-2026-04';
 
 INSERT INTO leitura_sensor (fk_sensor, temperatura, umidade)
 SELECT id_sensor, 23.50, 65
 FROM sensor
 WHERE numero_serie = 'DHT-4002';
+
+-- todo setor novo ganha um sensor simulado
+CREATE TRIGGER trg_setor_sensor AFTER INSERT ON setor
+FOR EACH ROW
+    INSERT INTO sensor (numero_serie, fk_setor, dt_instalacao)
+    VALUES (CONCAT('SIM-', NEW.id_setor), NEW.id_setor, CURDATE());
+
+-- setores que já existem sem sensor
+INSERT INTO sensor (numero_serie, fk_setor, dt_instalacao)
+SELECT CONCAT('SIM-', st.id_setor), st.id_setor, CURDATE()
+FROM setor st
+LEFT JOIN sensor s ON s.fk_setor = st.id_setor
+WHERE s.id_sensor IS NULL;
+
+USE SenseNoir;
+
+SELECT v.id_vinhedo, v.nome_vinhedo,
+       COUNT(DISTINCT st.id_setor) AS setores,
+       COUNT(DISTINCT s.id_sensor) AS sensores,
+       COUNT(l.id_leitura) AS leituras,
+       MAX(l.dt_registro) AS ultima,
+       NOW() AS agora
+FROM vinhedo v
+LEFT JOIN setor st ON st.fk_vinhedo = v.id_vinhedo
+LEFT JOIN sensor s ON s.fk_setor = st.id_setor
+LEFT JOIN leitura_sensor l ON l.fk_sensor = s.id_sensor
+GROUP BY v.id_vinhedo, v.nome_vinhedo;

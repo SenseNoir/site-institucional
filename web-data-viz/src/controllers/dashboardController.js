@@ -1,148 +1,138 @@
 var dashboardModel = require("../models/dashboardModel");
 
-// GET /dashboard/vinhedos/:idEmpresa -> seletor de vinhedos da empresa do usuario
-function listarVinhedos(req, res) {
-    var idEmpresa = req.params.idEmpresa;
-
-    dashboardModel.buscarVinhedosPorEmpresa(idEmpresa)
-        .then(function (resultado) {
-            // sempre retornar JSON (array), mesmo se vazio, para facilitar consumo no frontend
-            if (resultado && resultado.length > 0) {
-                res.status(200).json(resultado);
-            } else {
-                res.status(200).json([]);
-            }
-        })
-        .catch(function (erro) {
-            console.log(erro);
-            console.log("Houve um erro ao buscar os vinhedos: ", erro.sqlMessage);
-            res.status(500).json(erro.sqlMessage);
-        });
-}
-
-// GET /dashboard/resumo/:idVinhedo -> cards do topo da dashboard
-function buscarResumo(req, res) {
+function buscarDadosGerais(req, res) {
     var idVinhedo = req.params.idVinhedo;
 
-    dashboardModel.buscarResumoVinhedo(idVinhedo)
-        .then(function (resultado) {
-            if (resultado.length > 0) {
-                res.status(200).json(resultado);
-            } else {
-                res.status(204).json([]);
-            }
+    if (!idVinhedo) {
+        return res.status(400).send("idVinhedo não informado!");
+    }
+
+    Promise.all([
+        dashboardModel.buscarSetoresComUltimaLeitura(idVinhedo),
+        dashboardModel.buscarHistoricoAlertasFungicos(idVinhedo)
+    ])
+        .then(function ([setores, historico]) {
+            var ideais = 0;
+            var atencao = 0;
+            var criticos = 0;
+
+            setores.forEach(function (s) {
+                if (s.condicao === "Ideal") ideais++;
+                else if (s.condicao === "Atenção") atencao++;
+                else if (s.condicao === "Crítica") criticos++;
+            });
+
+            var datas = [];
+            var mildioSerie = [];
+            var oidioSerie = [];
+            var mildioTotal = 0;
+            var oidioTotal = 0;
+
+            historico.forEach(function (h) {
+                var m = Number(h.mildio) || 0;
+                var o = Number(h.oidio) || 0;
+                datas.push(h.dia);
+                mildioSerie.push(m);
+                oidioSerie.push(o);
+                mildioTotal += m;
+                oidioTotal += o;
+            });
+
+            res.status(200).json({
+                nomeVinhedo: setores.length > 0 ? setores[0].nomeVinhedo : "",
+                kpis: {
+                    ideais: ideais,
+                    atencao: atencao,
+                    criticos: criticos,
+                    totalSetores: setores.length,
+                    mildioTotal: mildioTotal,
+                    oidioTotal: oidioTotal
+                },
+                setores: setores.map(function (s) {
+                    return {
+                        idSetor: s.idSetor,
+                        idSensor: s.idSensor,
+                        nomeSetor: s.nomeSetor,
+                        temperatura: s.temperatura !== null ? Number(s.temperatura).toFixed(1) : "--",
+                        umidade: s.umidade !== null ? Math.round(Number(s.umidade)) : "--",
+                        condicao: s.condicao,
+                        risco: s.risco,
+                        ultimaLeitura: s.ultimaLeitura || "Sem leitura"
+                    };
+                }),
+                historicoAlertas: {
+                    datas: datas,
+                    mildio: mildioSerie,
+                    oidio: oidioSerie
+                },
+                distribuicaoAlertas: {
+                    mildio: mildioTotal,
+                    oidio: oidioTotal
+                }
+            });
         })
         .catch(function (erro) {
-            console.log(erro);
-            console.log("Houve um erro ao buscar o resumo do vinhedo: ", erro.sqlMessage);
-            res.status(500).json(erro.sqlMessage);
+            console.error("Erro ao carregar dashboard geral:", erro);
+            res.status(500).json(erro.sqlMessage || erro);
         });
 }
 
-// GET /dashboard/setores/:idVinhedo -> setores monitorados do vinhedo
-// Opcionalmente pode filtrar por situacao via query: /dashboard/setores/4?situacao=Atenção
-function buscarSetores(req, res) {
+function listarSensoresPorVinhedo(req, res) {
     var idVinhedo = req.params.idVinhedo;
-    var situacao = req.query.situacao;
 
-    dashboardModel.buscarSetores(idVinhedo, situacao)
-        .then(function (resultado) {
-            if (resultado.length > 0) {
-                res.status(200).json(resultado);
-            } else {
-                res.status(204).json([]);
-            }
+    dashboardModel.buscarSetoresComUltimaLeitura(idVinhedo)
+        .then(function (lista) {
+            res.status(200).json(lista);
         })
         .catch(function (erro) {
-            console.log(erro);
-            console.log("Houve um erro ao buscar os setores: ", erro.sqlMessage);
-            res.status(500).json(erro.sqlMessage);
+            console.error("Erro ao listar sensores:", erro);
+            res.status(500).json(erro.sqlMessage || erro);
         });
 }
 
-// GET /dashboard/medias/:idVinhedo -> medias de temperatura e umidade por hora (grafico)
-function buscarMedias(req, res) {
-    var idVinhedo = req.params.idVinhedo;
-
-    dashboardModel.buscarMediasPorVinhedo(idVinhedo)
-        .then(function (resultado) {
-            if (resultado.length > 0) {
-                res.status(200).json(resultado);
-            } else {
-                res.status(204).json([]);
-            }
-        })
-        .catch(function (erro) {
-            console.log(erro);
-            console.log("Houve um erro ao buscar as médias do vinhedo: ", erro.sqlMessage);
-            res.status(500).json(erro.sqlMessage);
-        });
-}
-
-// GET /dashboard/alertas/abertas/:idVinhedo -> selo de alertas abertos
-function contarAlertasAbertos(req, res) {
-    var idVinhedo = req.params.idVinhedo;
-
-    dashboardModel.contarAlertasAbertos(idVinhedo)
-        .then(function (resultado) {
-            if (resultado.length > 0) {
-                res.status(200).json(resultado);
-            } else {
-                res.status(204).json([]);
-            }
-        })
-        .catch(function (erro) {
-            console.log(erro);
-            console.log("Houve um erro ao contar os alertas abertos: ", erro.sqlMessage);
-            res.status(500).json(erro.sqlMessage);
-        });
-}
-
-// GET /dashboard/sensor/:idSensor -> valores atuais do sensor (LIMIT 1 na view)
-function buscarLeiturasSensor(req, res) {
+function buscarDadosSensor(req, res) {
     var idSensor = req.params.idSensor;
 
-    dashboardModel.buscarLeiturasDoSensor(idSensor, 1)
-        .then(function (resultado) {
-            if (resultado.length > 0) {
-                res.status(200).json(resultado);
-            } else {
-                res.status(204).json([]);
+    Promise.all([
+        dashboardModel.buscarInfoSensor(idSensor),
+        dashboardModel.buscarLeiturasSensor(idSensor),
+        dashboardModel.contarAlertas24hSensor(idSensor)
+    ])
+        .then(function ([infoLista, leiturasDesc, alertasRes]) {
+            if (!infoLista || infoLista.length === 0) {
+                return res.status(404).send("Sensor não encontrado");
             }
+
+            var info = infoLista[0];
+            var atual = leiturasDesc.length > 0 ? leiturasDesc[0] : null;
+            var historicoCronologico = leiturasDesc.slice().reverse();
+
+            res.status(200).json({
+                sensor: info,
+                atual: atual ? {
+                    temperatura: Number(atual.temperatura),
+                    umidade: Number(atual.umidade),
+                    horaCurta: atual.horaCurta,
+                    dataCompleta: atual.dataCompleta
+                } : null,
+                alertas24h: alertasRes[0] ? Number(alertasRes[0].total) : 0,
+                historico: historicoCronologico.map(function (l) {
+                    return {
+                        label: [l.dataCurta, l.horaCurta],
+                        temperatura: Number(l.temperatura),
+                        umidade: Number(l.umidade)
+                    };
+                })
+            });
         })
         .catch(function (erro) {
-            console.log(erro);
-            console.log("Houve um erro ao buscar a ultima leitura do sensor: ", erro.sqlMessage);
-            res.status(500).json(erro.sqlMessage);
-        });
-}
-
-// GET /dashboard/sensor/:idSensor/historico -> ultimas leituras do sensor (LIMIT N, padrao 4)
-function buscarHistoricoSensor(req, res) {
-    var idSensor = req.params.idSensor;
-    var limite = req.query.limite;
-
-    dashboardModel.buscarLeiturasDoSensor(idSensor, limite)
-        .then(function (resultado) {
-            if (resultado.length > 0) {
-                res.status(200).json(resultado);
-            } else {
-                res.status(204).json([]);
-            }
-        })
-        .catch(function (erro) {
-            console.log(erro);
-            console.log("Houve um erro ao buscar o historico do sensor: ", erro.sqlMessage);
-            res.status(500).json(erro.sqlMessage);
+            console.error("Erro ao buscar dados do sensor:", erro);
+            res.status(500).json(erro.sqlMessage || erro);
         });
 }
 
 module.exports = {
-    listarVinhedos,
-    buscarResumo,
-    buscarSetores,
-    buscarMedias,
-    contarAlertasAbertos,
-    buscarLeiturasSensor,
-    buscarHistoricoSensor
+    buscarDadosGerais,
+    listarSensoresPorVinhedo,
+    buscarDadosSensor
 };

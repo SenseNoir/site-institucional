@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style_cadastro.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <title>Cadastro de Vinhedo | Sense Noir</title>
+</head>
+
+<body>
+
+    <header class="header">
+        <section>
+            <a href="index.html#inicio" class="brand">
+                <p>Sense Noir</p>
+                <small>MICROCLIMA · PRECISÃO · VINHEDOS</small>
+            </a>
+
+            <nav class="nav">
+                <a href="index.html#desafio">Desafio</a>
+                <a href="index.html#solucao">Solução</a>
+                <a href="index.html#impacto">Impacto</a>
+                <a href="index.html#simulador">Simulador</a>
+            </nav>
+
+            <div class="nav-acesso">
+                <a class="cad" href="cadastro.html">Cadastre-se</a>
+                <a class="log" href="login.html">Entrar</a>
+            </div>
+        </section>
+    </header>
+
+    <!-- ETAPA 3: cadastro do vinhedo -->
+    <main class="card" id="div_vinhedo">
+
+        <div>
+            <span class="etapa">Etapa 3 de 3 · Vinhedo</span>
+            <h2>Cadastre seu vinhedo</h2>
+            <p class="subtitulo">
+                Informe os dados do vinhedo que será monitorado.
+            </p>
+        </div>
+
+        <div class="grupo">
+            <label class="rotulo" for="ipt_nome_vinhedo">Nome do vinhedo</label>
+            <div class="campo">
+                <span class="icone">🍇</span>
+                <input type="text" id="ipt_nome_vinhedo" placeholder="Ex.: Vinhedo Vale Verde">
+            </div>
+        </div>
+
+        <div class="grupo">
+            <label class="rotulo" for="ipt_cidade">Cidade</label>
+            <div class="campo">
+                <span class="icone">📍</span>
+                <input type="text" id="ipt_cidade" placeholder="Ex.: Bento Gonçalves">
+            </div>
+        </div>
+
+        <div class="grupo">
+            <label class="rotulo" for="ipt_uf">Estado (UF)</label>
+            <div class="campo">
+                <span class="icone">🗺️</span>
+                <input type="text" id="ipt_uf" placeholder="Ex.: RS" maxlength="2">
+            </div>
+        </div>
+
+        <div class="grupo">
+            <label class="rotulo" for="ipt_qtd_setores">Quantidade de setores</label>
+            <div class="campo">
+                <span class="icone">🌱</span>
+                <input type="number" id="ipt_qtd_setores" placeholder="Ex.: 5" min="1">
+            </div>
+            <p class="dica">Informe quantos setores existem nesse vinhedo.</p>
+        </div>
+
+        <p class="msg-erro" id="msg_erro_vinhedo" role="alert"></p>
+
+        <button id="btn_cadastrar_vinhedo" onclick="cadastrarVinhedo()">Finalizar cadastro</button>
+
+    </main>
+
+
+    <!-- CONCLUSÃO -->
+    <main class="card" id="div_exibir" style="display: none;">
+
+        <div>
+            <span class="etapa">Cadastro concluído</span>
+            <h2>Pronto!</h2>
+        </div>
+
+        <span id="exibir" style="color: #F3EBD3;"></span>
+
+        <a href="login.html" style="text-decoration: none;">
+            <button>Ir para o login</button>
+        </a>
+
+    </main>
+
+</body>
+
+<script>
+
+    // CADASTRAR VINHEDO
+    function cadastrarVinhedo() {
+
+        let nomeVinhedo = document.getElementById("ipt_nome_vinhedo").value.trim();
+        let cidade = document.getElementById("ipt_cidade").value.trim();
+        let uf = document.getElementById("ipt_uf").value.trim().toUpperCase();
+        let qtdSetores = Number(document.getElementById("ipt_qtd_setores").value);
+
+        let erro = document.getElementById("msg_erro_vinhedo");
+        let botao = document.getElementById("btn_cadastrar_vinhedo");
+
+        let idEmpresa = sessionStorage.getItem("ID_EMPRESA");
+        let nomeEmpresa = sessionStorage.getItem("NOME_EMPRESA");
+
+        erro.style.display = "none";
+        erro.innerHTML = "";
+
+        if (!idEmpresa) {
+            erro.innerHTML = "Não encontramos os dados da empresa. Faça o cadastro da empresa novamente.";
+            erro.style.display = "block";
+            return;
+        }
+
+        if (nomeVinhedo == "" || cidade == "" || uf == "" || document.getElementById("ipt_qtd_setores").value == "") {
+            erro.innerHTML = "Preencha todos os campos do vinhedo.";
+            erro.style.display = "block";
+            return;
+        }
+
+        if (uf.length != 2) {
+            erro.innerHTML = "Informe uma UF com duas letras.";
+            erro.style.display = "block";
+            return;
+        }
+
+        if (!Number.isInteger(qtdSetores) || qtdSetores < 1) {
+            erro.innerHTML = "A quantidade de setores precisa ser um número inteiro maior que zero.";
+            erro.style.display = "block";
+            return;
+        }
+
+        botao.disabled = true;
+        botao.innerHTML = "Cadastrando...";
+
+        fetch("http://localhost:3333/vinhedos/cadastrar", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+
+                idEmpresaServer: Number(idEmpresa),
+                nomeVinhedoServer: nomeVinhedo,
+                cidadeServer: cidade,
+                ufServer: uf,
+                qtdSetoresServer: qtdSetores
+
+            })
+        })
+
+        .then(function (resposta) {
+
+            if (resposta.ok) {
+
+                document.getElementById("div_vinhedo").style.display = "none";
+                document.getElementById("div_exibir").style.display = "flex";
+
+                document.getElementById("exibir").innerHTML =
+                    `A empresa ${nomeEmpresa} e o vinhedo ${nomeVinhedo} foram cadastrados com sucesso!`;
+
+            } else {
+
+                return resposta.text().then(function (texto) {
+                    throw new Error(texto);
+                });
+
+            }
+
+        })
+
+        .catch(function (erroFetch) {
+
+            console.log(erroFetch);
+
+            erro.innerHTML = erroFetch.message || "Não foi possível cadastrar o vinhedo.";
+            erro.style.display = "block";
+
+            botao.disabled = false;
+            botao.innerHTML = "Tentar novamente";
+
+        });
+    }
+
+</script>
+
+</html>

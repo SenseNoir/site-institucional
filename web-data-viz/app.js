@@ -17,12 +17,10 @@ var app = express();
 
 var indexRouter = require("./src/routes/index");
 var usuarioRouter = require("./src/routes/usuarios");
-var avisosRouter = require("./src/routes/avisos");
-var medidasRouter = require("./src/routes/medidas");
 var dashboardRouter = require("./src/routes/dashboard");
-var aquariosRouter = require("./src/routes/aquarios");
 var empresasRouter = require("./src/routes/empresas");
 var registroRouter = require("./src/routes/registro");
+var vinhedoRouter = require("./src/routes/vinhedo");
 
 
 app.use(express.json());
@@ -34,12 +32,10 @@ app.use(cors());
 
 app.use("/", indexRouter);
 app.use("/usuarios", usuarioRouter);
-app.use("/avisos", avisosRouter);
-app.use("/medidas", medidasRouter);
 app.use("/dashboard", dashboardRouter);
-app.use("/aquarios", aquariosRouter);
 app.use("/empresas", empresasRouter);
 app.use("/registro", registroRouter);
+app.use("/vinhedos", vinhedoRouter);
 // somente habilitar rotas de debug em desenvolvimento
 
 

@@ -51,20 +51,21 @@ body {
 }
 
 .suporte {
-   position:fixed;
-    right:24px; 
-    bottom:24px; 
-    z-index:1000; 
-    padding:14px 24px;
-       background:#6b1030; 
-  color:#fff;
-    border:1px solid #f3e9e4;
-    border-radius:30px;
-  font-family:sans-serif; 
-   font-weight:bold;
-   text-decoration:none;
-     box-shadow:0 4px 12px rgba(0,0,0,.35);
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1000;
+    padding: 14px 24px;
+    background: #6b1030;
+    color: #fff;
+    border: 1px solid #f3e9e4;
+    border-radius: 30px;
+    font-family: sans-serif;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
 }
+
 .rodape p {
     margin: 8px 0;
 }
@@ -166,7 +167,7 @@ body {
             rgba(17, 17, 19, 0.85) 30%,
             rgba(17, 17, 19, 0.4) 60%,
             rgba(17, 17, 19, 0) 100%),
-        url("vinhedo.jpg");
+        url("/assets/vinhedo.jpg");
 
     background-size: cover;
     background-position: center;
@@ -806,11 +807,13 @@ h1 {
 
 /* .pagina: caixa que segura os dois cartões */
 .pagina {
-    display: flex; /* cartões lado a lado */
+    display: flex;
+    /* cartões lado a lado */
     gap: 30px;
     width: 100%;
     max-width: 1100px;
-    margin: auto; /* centraliza na tela */
+    margin: auto;
+    /* centraliza na tela */
 }
 
 /* .cartao-esquerda: cartão escuro com o formulário */
@@ -818,15 +821,18 @@ h1 {
     width: 50%;
     padding: 40px;
     background-color: var(--card-f);
-    border: 1px solid var(--line-f); /* borda dourada fininha */
-    border-top: 2px solid var(--wine-f); /* linha vinho em cima, como nos cards do site */
+    border: 1px solid var(--line-f);
+    /* borda dourada fininha */
+    border-top: 2px solid var(--wine-f);
+    /* linha vinho em cima, como nos cards do site */
     border-radius: 24px;
 }
 
 /* o título principal */
 .cartao-esquerda h1 {
     margin-bottom: 24px;
-    font-family: 'Cormorant Garamond', Georgia, serif; /* letra dos títulos do site (se não carregar, usa Georgia) */
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    /* letra dos títulos do site (se não carregar, usa Georgia) */
     font-size: 34px;
     font-weight: normal;
     line-height: 1.15;
@@ -842,7 +848,8 @@ h1 {
 /* o parágrafo que explica o problema dos fungos */
 .texto-descricao {
     margin-bottom: 24px;
-    opacity: 0.8; /* deixa o texto um pouco mais apagado */
+    opacity: 0.8;
+    /* deixa o texto um pouco mais apagado */
     font-size: 14px;
     line-height: 1.7;
 }
@@ -858,7 +865,8 @@ h1 {
 #select_vinho {
     background-color: var(--wine-f);
     color: var(--cream-f);
-    border-radius: 20px; /* formato de pílula */
+    border-radius: 20px;
+    /* formato de pílula */
     border: 1px solid var(--gold-f);
     height: 30px;
     width: 90px;
@@ -880,14 +888,16 @@ select option {
     border: 1px solid var(--line-f);
     border-radius: 10px;
     background-color: var(--campo);
-    color: var(--cream-f); /* letra que a pessoa digita */
+    color: var(--cream-f);
+    /* letra que a pessoa digita */
     font-size: 14px;
     margin-top: 8px;
 }
 
 /* quando clica no input, a borda fica dourada forte */
 .campo input:focus {
-    outline: none; /* tira o contorno azul padrão */
+    outline: none;
+    /* tira o contorno azul padrão */
     border-color: var(--gold-f);
 }
 
@@ -923,11 +933,13 @@ select option {
 /* .btn-calcular: o botão "Simular perdas" */
 .btn-calcular {
     background-color: var(--gold-f);
-    color: var(--fundo); /* letra escura para dar contraste */
+    color: var(--fundo);
+    /* letra escura para dar contraste */
     font-size: 16px;
     font-weight: bold;
     letter-spacing: 1px;
-    text-transform: uppercase; /* tudo em maiúsculo */
+    text-transform: uppercase;
+    /* tudo em maiúsculo */
     border: none;
     border-radius: 30px;
     padding: 14px;
@@ -949,7 +961,8 @@ select option {
 /* .cartao-direita: coluna dos resultados */
 .cartao-direita {
     display: flex;
-    flex-direction: column; /* um embaixo do outro */
+    flex-direction: column;
+    /* um embaixo do outro */
     gap: 16px;
     width: 50%;
 }
@@ -978,7 +991,8 @@ select option {
 }
 
 /* bloco1 e bloco2: as duas linhas de cards pequenos */
-.bloco1, .bloco2 {
+.bloco1,
+.bloco2 {
     display: flex;
     gap: 16px;
 }
@@ -1002,7 +1016,10 @@ select option {
 }
 
 /* os 4 cards pequenos */
-.card-pequeno1, .card-pequeno2, .card-pequeno3, .card-pequeno4 {
+.card-pequeno1,
+.card-pequeno2,
+.card-pequeno3,
+.card-pequeno4 {
     background-color: var(--card-f);
     border: 1px solid var(--line-f);
     font-size: 14px;
@@ -1011,7 +1028,10 @@ select option {
 }
 
 /* o título dos cards pequenos fica mais discreto */
-.card-pequeno1 p, .card-pequeno2 p, .card-pequeno3 p, .card-pequeno4 p {
+.card-pequeno1 p,
+.card-pequeno2 p,
+.card-pequeno3 p,
+.card-pequeno4 p {
     margin-top: 0;
     opacity: 0.8;
 }
@@ -1025,7 +1045,10 @@ select option {
 }
 
 /* onde o JavaScript escreve o resultado dos cards pequenos */
-#divMsgPercaDinheiro, #divMsgLucroSemProduto, #divMsgGarrafaPerdida, #divMsgFaturamentoComProduto {
+#divMsgPercaDinheiro,
+#divMsgLucroSemProduto,
+#divMsgGarrafaPerdida,
+#divMsgFaturamentoComProduto {
     text-align: center;
     margin-top: 20px;
     font-size: 16px;
@@ -1064,7 +1087,14 @@ select option {
 }
 
 /* ===== Esconde os resultados até clicar em "Simular perdas" ===== */
-.bloco1, .bloco2, .card-pequeno1, .card-pequeno2, .card-pequeno3, .card-pequeno4, .card-destaque, .chamada {
+.bloco1,
+.bloco2,
+.card-pequeno1,
+.card-pequeno2,
+.card-pequeno3,
+.card-pequeno4,
+.card-destaque,
+.chamada {
     visibility: hidden;
     opacity: 0;
     transform: translateY(6px);
@@ -1095,11 +1125,15 @@ select option {
     min-height: 180px;
 }
 
-.card-pequeno1, .card-pequeno2, .card-pequeno3, .card-pequeno4 {
+.card-pequeno1,
+.card-pequeno2,
+.card-pequeno3,
+.card-pequeno4 {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    flex: 1 1 0; /* os dois cards da linha dividem o espaço igualmente */
+    flex: 1 1 0;
+    /* os dois cards da linha dividem o espaço igualmente */
     min-height: 130px;
 }
 
@@ -1118,7 +1152,8 @@ select option {
         padding: 24px;
     }
 
-    .bloco1, .bloco2 {
+    .bloco1,
+    .bloco2 {
         flex-direction: column;
     }
 }

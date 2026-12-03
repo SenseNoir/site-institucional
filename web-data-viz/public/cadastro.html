@@ -4,10 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/css/style_cadastro.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Manrope:wght@200..800&display=swap"
+        rel="stylesheet">
     <title>Cadastro | Sense Noir</title>
 </head>
 
@@ -36,11 +38,13 @@
 
     <!-- ETAPA 1: dados pessoais -->
     <main class="card" id="div_cadastro">
+
         <div>
             <span class="etapa">Etapa 1 de 3 · Seus dados</span>
             <h2>Crie sua conta</h2>
-            <p class="subtitulo">Preencha seus dados pessoais. Na próxima etapa você vai vincular sua conta a uma
-                empresa para ter acesso aos dados dos vinhedos.</p>
+            <p class="subtitulo">
+                Primeiro, preencha seus dados pessoais para criar sua conta na Sense Noir.
+            </p>
         </div>
 
         <div class="grupo">
@@ -55,7 +59,7 @@
             <label class="rotulo" for="ipt_email">E-mail</label>
             <div class="campo">
                 <span class="icone">✉️</span>
-                <input type="text" id="ipt_email" placeholder="nome@suaempresa.com.br" autocomplete="email">
+                <input type="email" id="ipt_email" placeholder="nome@suaempresa.com.br" autocomplete="email">
             </div>
             <p class="dica">Será usado para fazer login e receber os alertas do sistema.</p>
         </div>
@@ -80,74 +84,22 @@
 
         <p class="msg-erro" id="msg_erro_cadastro" role="alert"></p>
 
-        <button onclick="AGA()">Continuar</button>
+        <button onclick="continuarCadastro()">Continuar</button>
 
         <p class="link-apoio">Já tem uma conta? <a href="login.html">Entrar</a></p>
+
     </main>
 
-    <!-- ETAPA 2: escolher como se vincular a uma empresa -->
-    <main class="card" id="div_opcoes" style="display: none;">
+
+    <!-- ETAPA 2: dados da empresa -->
+    <main class="card" id="div_empresa" style="display: none;">
+
         <div>
             <span class="etapa">Etapa 2 de 3 · Empresa</span>
-            <h2>Vincule sua empresa</h2>
-            <p class="subtitulo">Os dados de temperatura e umidade pertencem à empresa dona dos vinhedos. Escolha a
-                opção que descreve a sua situação.</p>
-        </div>
-
-        <button class="opcao" onclick="MostrarEntrar()">
-            <strong>Já tenho um código de cadastro</strong>
-            <span>Minha empresa já é cliente Sense Noir e recebi um código para entrar nela.</span>
-        </button>
-
-        <button class="opcao" onclick="MostrarCriar()">
-            <strong>Cadastrar a minha empresa</strong>
-            <span>Vou criar o perfil da empresa, ser o administrador e gerar um código para convidar a minha
-                equipe.</span>
-        </button>
-    </main>
-
-    <!-- ETAPA 3A: entrar em uma empresa existente -->
-    <main class="card" id="div_entrar" style="display: none;">
-        <div>
-            <span class="etapa">Etapa 3 de 3 · Entrar em uma empresa</span>
-            <h2>Informe o código</h2>
-            <p class="subtitulo">Informe o código de cadastro e o seu e-mail empresarial para entrar no perfil da
-                empresa.</p>
-        </div>
-
-        <div class="grupo">
-            <label class="rotulo" for="ipt_codigo_cadastro">Código de cadastro da empresa</label>
-            <div class="campo">
-                <span class="icone">🏢</span>
-                <input type="text" id="ipt_codigo_cadastro" placeholder="Ex.: EMP-2027-01">
-            </div>
-            <p class="dica destaque">Este código pode ser fornecido pelo seu provedor (Sense Noir) ou pelo
-                administrador do perfil da sua empresa. Se você não o tem, solicite a um deles.</p>
-        </div>
-
-        <div class="grupo">
-            <label class="rotulo" for="ipt_email_empresarial">E-mail empresarial</label>
-            <div class="campo">
-                <span class="icone">✉️</span>
-                <input type="text" id="ipt_email_empresarial" placeholder="nome@suaempresa.com.br">
-            </div>
-            <p class="dica">Precisa ser do domínio da empresa (a parte depois do @). Verificamos se ele pertence à
-                empresa do código informado.</p>
-        </div>
-
-        <p class="msg-erro" id="msg_erro_entrar" role="alert"></p>
-
-        <button onclick="EntrarEmpresa()">Entrar na empresa</button>
-        <button class="secundario" onclick="VoltarOpcoes()">Voltar</button>
-    </main>
-
-    <!-- ETAPA 3B: criar uma empresa nova -->
-    <main class="card" id="div_criar" style="display: none;">
-        <div>
-            <span class="etapa">Etapa 3 de 3 · Nova empresa</span>
-            <h2>Cadastre a empresa</h2>
-            <p class="subtitulo">Você será o administrador do perfil da empresa. Ao final, geramos um código para você
-                compartilhar com funcionários e clientes.</p>
+            <h2>Cadastre sua empresa</h2>
+            <p class="subtitulo">
+                Agora, informe os dados da empresa que será responsável pelos vinhedos monitorados.
+            </p>
         </div>
 
         <div class="grupo">
@@ -163,157 +115,202 @@
             <label class="rotulo" for="ipt_cnpj_empresa">CNPJ</label>
             <div class="campo">
                 <span class="icone">📄</span>
-                <input type="text" id="ipt_cnpj_empresa" placeholder="00.000.000/0000-00" maxlength="18" inputmode="numeric">
+                <input type="text" id="ipt_cnpj_empresa" placeholder="00.000.000/0000-00" maxlength="18"
+                    inputmode="numeric">
             </div>
             <p class="dica">14 dígitos. Pode digitar com ou sem pontos e traços.</p>
         </div>
 
-        <div class="grupo">
-            <label class="rotulo" for="ipt_email_base">Domínio de e-mail da empresa</label>
-            <div class="campo">
-                <span class="icone">✉️</span>
-                <input type="text" id="ipt_email_base" placeholder="valeverdevinhos.com">
-            </div>
-            <p class="dica">Escreva só o que vem depois do @, sem o @. Apenas e-mails com este domínio poderão entrar
-                na empresa usando o código.</p>
-        </div>
+        <p class="msg-erro" id="msg_erro_empresa" role="alert"></p>
 
-        <p class="msg-erro" id="msg_erro_criar" role="alert"></p>
+        <button id="btn_cadastrar_empresa" onclick="criarEmpresa()">Cadastrar empresa</button>
+        <button class="secundario" onclick="voltarCadastro()">Voltar</button>
 
-        <button onclick="CriarEmpresa()">Criar empresa</button>
-        <button class="secundario" onclick="VoltarOpcoes()">Voltar</button>
-    </main>
-
-    <!-- CONCLUSÃO -->
-    <main class="card" id="div_exibir" style="display: none;">
-        <div>
-            <span class="etapa">Cadastro concluído</span>
-            <h2>Pronto!</h2>
-        </div>
-        <span id="exibir" style="color: #F3EBD3;"></span>
-        <div id="div_codigo" style="display: none;">
-            <div class="codigo-box" id="codigo_gerado"></div>
-            <p class="dica" style="margin-top: 10px; text-align: center;">Guarde este código e compartilhe somente com
-                quem deve acessar os dados da empresa.</p>
-        </div>
-        <a href="login.html" style="text-decoration: none;"><button>Ir para o login</button></a>
     </main>
 
 </body>
+
 <script>
-let dados = {};
 
-  function AGA() {
-    let nome_usuario = ipt_nome_usuario.value;
-    let email = ipt_email.value;
-    let senha = ipt_senha.value;
-    let cpf = ipt_cpf.value.replace(/\D/g, ""); // string só com números (CHAR(11))
+    // Dados pessoais do usuário
+    let dados = {};
 
-    if (nome_usuario == "" || email == "" || senha == "" || cpf == "") {
-      alert(`Preencha nome, email, senha e CPF`);
-    } else if (cpf.length != 11) {
-      alert(`CPF precisa ter 11 dígitos`);
-    } else {
-      dados = { nome: nome_usuario, email: email, senha: senha, cpf: cpf };
-      div_cadastro.style.display = "none";
-      div_opcoes.style.display = "flex";
-    }
-}
 
- function MostrarEntrar() {
-    div_opcoes.style.display = "none";
-    div_entrar.style.display = "flex";
-    div_criar.style.display = "none";
-  }
+    // ETAPA 1: validar e guardar os dados pessoais
+    function continuarCadastro() {
 
-  function MostrarCriar() {
-    div_opcoes.style.display = "none";
-    div_criar.style.display = "flex";
-    div_entrar.style.display = "none";
-  }
+        let nome = document.getElementById("ipt_nome_usuario").value.trim();
+        let email = document.getElementById("ipt_email").value.trim();
+        let senha = document.getElementById("ipt_senha").value;
+        let cpf = document.getElementById("ipt_cpf").value.replace(/\D/g, "");
 
-  function cadastrarUsuario(codigo, aoTerminar) {
-    fetch("http://localhost:3333/usuarios/cadastrar", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        nomeServer: dados.nome,
-        emailServer: dados.email,
-        senhaServer: dados.senha,
-        cpfServer: dados.cpf,
-        codigoCadastroServer: codigo
-      })
-    })
-      .then(function (resposta) {
-        if (resposta.ok) {
-          aoTerminar();
-        } else {
-          resposta.text().then(function (texto) {
-            alert(texto);
-          });
+        let erro = document.getElementById("msg_erro_cadastro");
+
+        erro.style.display = "none";
+        erro.innerHTML = "";
+
+        if (nome == "" || email == "" || senha == "" || cpf == "") {
+            mostrarErro(erro, "Preencha todos os campos.");
+            return;
         }
-      })
-      .catch(function (erro) {
-        console.log(erro);
-        alert("Não foi possível falar com a API. Ela está rodando?");
-      });
-  }
 
-  function EntrarEmpresa() {
-    let codigo = ipt_codigo_cadastro.value;
+        if (cpf.length != 11) {
+            mostrarErro(erro, "O CPF precisa ter 11 dígitos.");
+            return;
+        }
 
-    if (codigo == "") {
-      alert(`Preencha o código da empresa`);
-      return;
-    }
-}
+        if (senha.length < 6) {
+            mostrarErro(erro, "A senha precisa ter no mínimo 6 caracteres.");
+            return;
+        }
 
-cadastrarUsuario(codigo, function () {
-      div_entrar.style.display = "none";
-      div_exibir.style.display = "flex";
-      exibir.innerHTML = `${dados.nome} agora faz parte da empresa!`;
-    });
+        dados = {
+            nome: nome,
+            email: email,
+            senha: senha,
+            cpf: cpf
+        };
 
-      function CriarEmpresa() {
-    let nome_empresa = ipt_nome_empresa.value;
-    let cnpj_empresa = ipt_cnpj_empresa.value;
-     if (nome_empresa == "" || cnpj_empresa == "") {
-      alert(`Preencha nome e CNPJ da empresa`);
-      return;
+        document.getElementById("div_cadastro").style.display = "none";
+        document.getElementById("div_empresa").style.display = "flex";
     }
 
-     fetch("http://localhost:3333/empresas/cadastrar", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ nomeServer: nome_empresa, cnpjServer: cnpj_empresa })
-    })
 
-      .then(function  (resposta) {
-        if (resposta.ok) {
-          resposta.json().then(function (json) {
-            cadastrarUsuario(json.codigoCadastro, function () {
-              div_criar.style.display = "none";
-              div_exibir.style.display = "flex";
-              exibir.innerHTML = `Empresa ${nome_empresa} criada!<br>`;
-              exibir.innerHTML += `Código para os funcionários entrarem: <b>${json.codigoCadastro}</b>`;
+    // VOLTAR PARA O CADASTRO PESSOAL
+    function voltarCadastro() {
+
+        document.getElementById("div_empresa").style.display = "none";
+        document.getElementById("div_cadastro").style.display = "flex";
+    }
+
+
+    // EXIBIR MENSAGEM DE ERRO
+    function mostrarErro(elemento, mensagem) {
+
+        elemento.innerHTML = mensagem;
+        elemento.style.display = "block";
+    }
+
+
+    // ETAPA 2: cadastrar empresa
+    function criarEmpresa() {
+
+        let nomeEmpresa = document.getElementById("ipt_nome_empresa").value.trim();
+        let cnpjEmpresa = document.getElementById("ipt_cnpj_empresa").value;
+
+        let erro = document.getElementById("msg_erro_empresa");
+        let botao = document.getElementById("btn_cadastrar_empresa");
+
+        erro.style.display = "none";
+        erro.innerHTML = "";
+
+        if (nomeEmpresa == "" || cnpjEmpresa.trim() == "") {
+            mostrarErro(erro, "Preencha todos os campos da empresa.");
+            return;
+        }
+
+        let cnpj = cnpjEmpresa.replace(/\D/g, "");
+
+        if (cnpj.length != 14) {
+            mostrarErro(erro, "O CNPJ precisa ter 14 dígitos.");
+            return;
+        }
+
+        // Evita cliques repetidos durante o envio
+        botao.disabled = true;
+        botao.innerHTML = "Cadastrando...";
+
+        fetch("http://localhost:3333/empresas/cadastrar", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                nomeServer: nomeEmpresa,
+                cnpjServer: cnpjEmpresa
+            })
+        })
+
+            .then(function (resposta) {
+
+                if (resposta.ok) {
+                    return resposta.json();
+                } else {
+                    return resposta.text().then(function (texto) {
+                        throw new Error(texto);
+                    });
+                }
+
+            })
+
+            .then(function (json) {
+
+                // Guarda os dados da empresa para as próximas etapas
+                sessionStorage.setItem("ID_EMPRESA", json.idEmpresa);
+                sessionStorage.setItem("NOME_EMPRESA", nomeEmpresa);
+
+                // Depois da empresa, cadastra o usuário
+                cadastrarUsuario(json.idEmpresa);
+
+            })
+
+            .catch(function (erroFetch) {
+
+                console.log(erroFetch);
+                mostrarErro(erro, erroFetch.message || "Não foi possível cadastrar a empresa.");
+
+                botao.disabled = false;
+                botao.innerHTML = "Cadastrar empresa";
+
             });
-          });
-        } else {
-          resposta.text().then(function (texto) {
-            alert(texto);
-          });
-      }
-    
-   })
-      .catch(function (erro) {
-        console.log(erro);
-        alert("Não foi possível falar com a API. Ela está rodando?");
-      });
-  }
-  
-   
+    }
 
-    
+
+    // CADASTRAR USUÁRIO NA EMPRESA CRIADA
+
+    function cadastrarUsuario(idEmpresa) {
+
+        let erro = document.getElementById("msg_erro_empresa");
+        let botao = document.getElementById("btn_cadastrar_empresa");
+
+        fetch("http://localhost:3333/usuarios/cadastrar", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+
+                nomeServer: dados.nome,
+                emailServer: dados.email,
+                senhaServer: dados.senha,
+                cpfServer: dados.cpf,
+                idEmpresaServer: Number(idEmpresa)
+            })
+        })
+
+            .then(function (resposta) {
+                if (resposta.ok) {
+
+                    // Usuário e empresa cadastrados.
+                    // Agora segue para o cadastro do primeiro vinhedo.
+                    window.location.href = "cadastro-vinhedo.html";
+
+                } else {
+
+                    return resposta.text().then(function (texto) {
+                        throw new Error(texto);
+                    });
+                }
+            })
+            .catch(function (erroFetch) {
+
+                console.log(erroFetch);
+                mostrarErro(erro, erroFetch.message || "Não foi possível cadastrar o usuário.");
+
+                botao.disabled = false;
+                botao.innerHTML = "Tentar novamente";
+            });
+    }
 
 
 </script>

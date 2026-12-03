@@ -40,6 +40,7 @@
     app.use("/aquarios", aquariosRouter);
     app.use("/empresas", empresasRouter);
     app.use("/registro", registroRouter);
+    app.use("/vinhedos", vinhedoRouter);
     // somente habilitar rotas de debug em desenvolvimento
 
 

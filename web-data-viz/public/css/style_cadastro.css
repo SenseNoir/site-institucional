@@ -1,3 +1,4 @@
+
 body {
     margin: 0;
     min-height: 100vh;
@@ -6,7 +7,7 @@ body {
     align-items: center;
     padding: 110px 20px 40px;
     box-sizing: border-box;
-    background-image: url("vinhedo 5.jpg");
+    background-image: url("/assets/vinhedo 5.jpg");
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
@@ -21,8 +22,7 @@ body {
     padding: 28px 30px;
     border-radius: 20px;
     background: linear-gradient(70deg, #21191a, #21191a);
-    border: 2px solid #b89a63;
-    border-color: rgba(219, 174, 56, 0.5);
+    border: 2px solid rgba(219, 174, 56, 0.5);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     display: flex;
     flex-direction: column;
@@ -39,7 +39,6 @@ body {
     text-align: center;
 }
 
-/* Texto pequeno acima do título (ex.: "Etapa 1 de 3") */
 .etapa {
     display: block;
     text-align: center;
@@ -52,7 +51,6 @@ body {
     color: rgba(184, 154, 99, 0.85);
 }
 
-/* Frase que explica o que a tela faz */
 .subtitulo {
     margin: 0;
     text-align: center;
@@ -70,7 +68,6 @@ body {
     margin: 0 0 5px 0;
 }
 
-/* Rótulo + campo + dica */
 .grupo {
     display: flex;
     flex-direction: column;
@@ -92,7 +89,6 @@ body {
     color: rgba(243, 235, 211, 0.6);
 }
 
-/* Caixa de destaque para informações importantes (ex.: origem do código) */
 .dica.destaque {
     padding: 8px 12px;
     border-left: 2px solid #b89a63;
@@ -136,7 +132,6 @@ body {
     color: rgba(243, 235, 211, 0.45);
 }
 
-/* Mensagem de erro dentro da tela (no lugar do alert) */
 .msg-erro {
     display: none;
     margin: 0;
@@ -160,10 +155,16 @@ button {
     font-family: 'Manrope', sans-serif;
     font-weight: bold;
     cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
 }
 
 button:hover {
     background: #571420;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 button.secundario {
@@ -176,28 +177,6 @@ button.secundario:hover {
     background: rgba(184, 154, 99, 0.12);
 }
 
-/* Botões grandes de escolha (tela "Empresa") */
-button.opcao {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 16px 18px;
-    border-radius: 16px;
-    text-align: left;
-}
-
-button.opcao strong {
-    font-size: 14px;
-}
-
-button.opcao span {
-    font-size: 11px;
-    font-weight: 400;
-    line-height: 1.5;
-    color: rgba(243, 235, 211, 0.7);
-}
-
-/* Link de apoio embaixo do card */
 .link-apoio {
     margin: 0;
     text-align: center;
@@ -216,7 +195,6 @@ button.opcao span {
     text-decoration: underline;
 }
 
-/* Código da empresa gerado após criar a empresa */
 .codigo-box {
     padding: 14px;
     border: 1px dashed #b89a63;
@@ -230,18 +208,7 @@ button.opcao span {
     color: #b89a63;
 }
 
-@media (max-width: 480px) {
-    .card {
-        padding: 22px 18px;
-    }
-
-    .card h2 {
-        font-size: 34px;
-    }
-}
-
-
-/* Navbar compartilhada (mesmo visual do index.html) para as telas de login e cadastro */
+/* NAVBAR */
 
 .header,
 .header * {
@@ -324,12 +291,13 @@ button.opcao span {
     border: 1px solid #C6A56B;
 }
 
-/* Página atual: botão preenchido para o usuário saber onde está */
 .nav-acesso a[aria-current="page"] {
     background-color: #C6A56B;
     border-color: #C6A56B;
     color: #111113;
 }
+
+/* RESPONSIVIDADE */
 
 @media (max-width: 900px) {
     .nav {
@@ -337,12 +305,54 @@ button.opcao span {
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
+    body {
+        padding: 100px 15px 30px;
+        background-attachment: scroll;
+    }
+
+    .card {
+        padding: 22px 18px;
+        gap: 18px;
+    }
+
+    .card h2 {
+        font-size: 34px;
+    }
+
     .header section {
         padding: 14px 16px;
     }
 
+    .header p {
+        font-size: 25px;
+    }
+
+    .header small {
+        font-size: 8px;
+    }
+
     .nav-acesso a {
         padding: 8px 12px;
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 360px) {
+    .header section {
+        padding: 12px 10px;
+    }
+
+    .nav-acesso {
+        gap: 5px;
+    }
+
+    .nav-acesso a {
+        padding: 8px 9px;
+        font-size: 8px;
+    }
+
+    .card {
+        padding: 20px 15px;
     }
 }

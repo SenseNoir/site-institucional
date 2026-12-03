@@ -4,719 +4,431 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sense Noir — Setores e sensores</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
   <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap"
-        rel="stylesheet">
-  <title>Sense Noir · Setor 2 — Sensor 02</title>
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="style2.css">
 </head>
 
 <body>
-  <div class="app">
+  <div class="app-layout">
+
+    <!-- Sidebar -->
     <aside class="sidebar">
-      <a class="logo" href="index.html">Sense Noir</a>
-      <nav aria-label="Principal">
-        <a href="index.html">🏠 Visão geral</a>
-        <a href="sensor2.html" class="on" aria-current="page">📍 Setores e sensores</a>
-        <a href="#">📊 Histórico</a>
-        <a href="#">🔔 Alertas <span class="badge-n">2</span></a>
-        <a href="#">⚙️ Configurações</a>
+      <div class="brand">
+        <h1 class="brand-title">Sense Noir</h1>
+        <span class="brand-sub">• Pinot Noir •</span>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="./index.html" class="nav-item">
+          <span class="icon">🏠</span> Visão geral
+        </a>
+        <a href="sensor2.html" class="nav-item active">
+          <span class="icon">📍</span> Setores e sensores
+        </a>
+        <a href="https://sense-noir.atlassian.net/servicedesk/customer/portal/1" target="_blank"
+          rel="noopener noreferrer" class="nav-item">
+          <span class="icon">🎧</span> Suporte
+        </a>
       </nav>
-    </aside>
-    <main>
-      <header class="top">
-        <div>
-          <nav class="breadcrumb" aria-label="Você está em"><a href="index.html">Vinhedo Aurora</a> &gt; <a
-              href="#">Setor 2</a> &gt; <span aria-current="page">Sensor 02</span></nav>
-          <h1>Setor 2 — Sensor 02 <span class="pill ok">● Ativo</span></h1>
-          <p class="meta">Temperatura e umidade do solo e do ar · Atualizado em 21/10/2026 às 14:32</p>
+
+      <div class="system-arch-card">
+        <div class="arch-header">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="8" rx="2" />
+            <rect x="2" y="14" width="20" height="8" rx="2" />
+            <line x1="6" y1="6" x2="6.01" y2="6" />
+            <line x1="6" y1="18" x2="6.01" y2="18" />
+          </svg>
+          Arquitetura do sistema
         </div>
-        <div class="tools"><button class="btn" type="button"> Vinhedo Aurora ▾</button>
-         
+        <p><strong>Sensores:</strong> DHT-11</p>
+        <p><strong>Processamento:</strong> Arduino</p>
+        <p><strong>Transmissão:</strong> API REST</p>
+        <p><strong>Banco de dados:</strong> MySQL</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="top-header">
+        <div class="header-titles">
+          <h2>Sense Noir — Setores e sensores</h2>
+          <p class="breadcrumbs" id="sensorBreadcrumbs">
+            <span class="icon">🌿</span> Carregando setor e sensor...
+          </p>
+        </div>
+
+        <div class="header-status">
+          <div class="weather-info">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path
+                d="M17.5 19.5H7.5A5.5 5.5 0 0 1 2 14c0-2.73 1.98-5 4.6-5.46A7 7 0 0 1 20.3 8.7a4.5 4.5 0 0 1-2.8 10.8z" />
+            </svg>
+            <select id="selectSensor" onchange="trocarSensor(this.value)"
+              style="background: transparent; color: #d4af37; border: none; font-family: inherit; font-size: 12px; outline: none; cursor: pointer;">
+              <option value="">Carregando setores...</option>
+            </select>
+          </div>
+          <div class="last-update" id="sensorLastUpdate">
+            🕒 Última atualização: --
+          </div>
         </div>
       </header>
 
-      <section class="alert crit" id="alertaSensor" role="alert">
-        <span class="ico">▲</span>
-        <div>
-          <h2>Condições fora da faixa ideal há 3 h 20 min</h2>
-          <p>Temperatura e umidade acima do limite ideal. Vistoriar ainda hoje.</p>
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon icon-temp">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z" />
+            </svg>
+          </div>
+          <div class="kpi-data">
+            <span class="kpi-label">Temperatura atual</span>
+            <div class="kpi-val" id="kpiTemp">-- <small>°C</small></div>
+          </div>
         </div>
-        <a class="btn" href="#">Ver explicação completa →</a>
-      </section>
 
-      <section class="row-now">
-        <article class="card">
-          <h2><span class="ico crit"></span> Temperatura atual</h2>
-          <p class="big crit" id="tempSensor">31,2 °C <span class="st crit">Crítico</span></p>
-          <p class="sub">Faixa ideal: 15 a 25 °C</p>
-          <div class="gauge" role="img" aria-label="31,2 °C em uma escala de 10 a 35 °C"><span class="marker"
-              style="left:84.8%"></span></div>
-          <ul class="scale">
-            <li>10</li>
-            <li>15</li>
-            <li>20</li>
-            <li>25</li>
-            <li>30</li>
-            <li>35</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h2><span class="ico-hum"></span> Umidade atual</h2>
-          <p class="big crit" id="humSensor">92% <span class="st crit">Crítico</span></p>
-          <p class="sub">Faixa ideal: 60 a 80%</p>
-          <div class="gauge" role="img" aria-label="92% em uma escala de 40 a 100%"><span class="marker"
-              style="left:86.7%"></span></div>
-          <ul class="scale">
-            <li>40</li>
-            <li>60</li>
-            <li>80</li>
-            <li>100</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h2><span class="ico"></span> Há quanto tempo?</h2>
-          <p class="big crit" id="tempoSensor">3 h 20 min</p>
-          <p class="sub">em estado crítico</p>
-          <hr>
-          <p class="sub">Última condição normal</p>
-          <p><strong id="ultimaCondicaoSensor">21/10/2026 às 11:10</strong></p>
-        </article>
-      </section>
-
-      <section class="row-charts two">
-        <article class="card">
-          <header class="card-head">
-            <h2><span class="ico crit"></span> Temperatura do ar (°C)</h2><select aria-label="Período">
-              <option>Últimas 24 h</option>
-              <option>Últimas 48 h</option>
-              <option>Últimos 7 dias</option>
-            </select>
-          </header>
-          <div class="chart"><canvas id="chart-temp" role="img"
-              aria-label="Temperatura do ar nas últimas 24 h"></canvas></div>
-        </article>
-        <article class="card">
-          <header class="card-head">
-            <h2><span class="ico hum"></span> Umidade do ar (%)</h2><select aria-label="Período">
-              <option>Últimas 24 h</option>
-              <option>Últimas 48 h</option>
-              <option>Últimos 7 dias</option>
-            </select>
-          </header>
-          <div class="chart"><canvas id="chart-hum" role="img" aria-label="Umidade do ar nas últimas 24 h"></canvas>
+        <div class="kpi-card">
+          <div class="kpi-icon icon-hum">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            </svg>
           </div>
-        </article>
+          <div class="kpi-data">
+            <span class="kpi-label">Umidade atual</span>
+            <div class="kpi-val" id="kpiHum">-- <small>%</small></div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon icon-alert">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </div>
+          <div class="kpi-data">
+            <span class="kpi-label">Alertas registrados</span>
+            <div class="kpi-val" id="kpiAlertasSensor">0</div>
+            <span class="kpi-sub">Últimas 24h</span>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-mildio" id="cardCondicaoSensor">
+          <div class="kpi-icon icon-mildio">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <div class="kpi-data">
+            <span class="kpi-label">Condição do setor</span>
+            <div class="kpi-val mildio-title" id="kpiCondicaoSensor">Sem leitura</div>
+          </div>
+        </div>
       </section>
 
-      <section class="row-table two">
-        <article class="card">
-          <header class="card-head">
-            <h2><span class="ico"></span> Últimas leituras do sensor</h2><a href="#">Ver todas →</a>
-          </header>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Horário</th>
-                  <th>Temperatura</th>
-                  <th>Umidade</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody id="historicoSensorBody">
-                <tr>
-                  <th scope="row">14:31</th>
-                  <td class="v-crit">31,2 °C</td>
-                  <td>92%</td>
-                  <td><span class="st crit">Crítico</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">14:16</th>
-                  <td>31,0 °C</td>
-                  <td>92%</td>
-                  <td><span class="st crit">Crítico</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">14:01</th>
-                  <td>30,8 °C</td>
-                  <td>91%</td>
-                  <td><span class="st crit">Crítico</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">13:46</th>
-                  <td>30,5 °C</td>
-                  <td>91%</td>
-                  <td><span class="st crit">Crítico</span></td>
-                </tr>
-              </tbody>
-            </table>
+      <section class="charts-grid">
+
+        <div class="dashboard-card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Histórico de temperatura</h3>
+              <p class="card-subtitle">Variação da temperatura registrada pelo sensor</p>
+            </div>
+            <span class="chart-unit">°C</span>
           </div>
-        </article>
-        <article class="card legend">
-          <h2><span class="ico"></span> Como ler os valores</h2>
-          <table>
-            <thead>
-              <tr>
-                <th></th>
-                <th>Temperatura</th>
-                <th>Umidade</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="g ok">
-                <th scope="row">● Ideal<small>Dentro da faixa de referência.</small></th>
-                <td>15 a 25 °C</td>
-                <td>60 a 80%</td>
-              </tr>
-              <tr class="g warn">
-                <th scope="row">● Atenção<small>Fora da faixa ideal.</small></th>
-                <td>10 a 15 ou 25 a 30 °C</td>
-                <td>50 a 60% ou 80 a 90%</td>
-              </tr>
-              <tr class="g crit">
-                <th scope="row">● Crítico<small>Condições de risco.</small></th>
-                <td>&lt; 10 ou &gt; 30 °C</td>
-                <td>&lt; 50% ou &gt; 90%</td>
-              </tr>
-            </tbody>
-          </table>
-        </article>
+          <div class="chart-container">
+            <canvas id="chartTemperatura" aria-label="Gráfico do histórico de temperatura"></canvas>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Histórico de umidade</h3>
+              <p class="card-subtitle">Variação da umidade registrada pelo sensor</p>
+            </div>
+            <span class="chart-unit">%</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="chartUmidade" aria-label="Gráfico do histórico de umidade"></canvas>
+          </div>
+        </div>
+
       </section>
+
+      <!-- Alerta fitossanitário -->
+      <section class="fungus-alert fungus-alert--mildio" id="fungusAlert" hidden aria-live="polite">
+        <div class="fungus-alert-heading">
+          <div>
+            <span class="fungus-kicker">ALERTA FITOSSANITÁRIO</span>
+            <h3 id="fungusName">Míldio</h3>
+          </div>
+          <span class="fungus-status" id="fungusStatus">CONDIÇÕES FAVORÁVEIS</span>
+        </div>
+        <p class="fungus-message" id="fungusMessage">Condições favoráveis ao desenvolvimento do míldio</p>
+        <p class="fungus-description" id="fungusDescription">
+          As leituras atuais de temperatura e umidade atendem aos critérios ambientais de atenção para este fungo.
+        </p>
+        <div class="fungus-readings" id="fungusReadings"></div>
+        <div class="fungus-action">
+          <strong>Ação recomendada</strong>
+          <p id="fungusAction">Priorize a inspeção das plantas deste setor e avalie o manejo conforme o protocolo técnico da propriedade.</p>
+        </div>
+        <small class="fungus-disclaimer">A indicação representa risco ambiental estimado pelas leituras do sensor e não confirma a presença do fungo na planta.</small>
+      </section>
+
+      <div class="sensor-meta-compact">
+        <span><strong id="metaSetor">Setor --</strong></span>
+        <span id="metaSensor">Sensor --</span>
+        <span class="sensor-meta-active" id="metaStatus"><i></i> Ativo</span>
+        <span id="metaUltimaLeitura">Última leitura: --</span>
+      </div>
+
     </main>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <script>
-  // inlined sensor2.js
-  /* START inlined sensor2.js */
-  (function(){
-  // Shared chart render helpers (copied from dashboard inline)
-  function renderizarGraficoTemperatura(medias, canvasId) {
-    var ctx = document.getElementById(canvasId);
-    if (!ctx) return;
-    window.__charts = window.__charts || {};
-    if (window.__charts[canvasId]) {
-        try { window.__charts[canvasId].destroy(); } catch(e) { console.warn('erro ao destruir chart existente', e); }
-        delete window.__charts[canvasId];
-    }
-    var labels = [];
-    var dadosTemperatura = [];
-    (medias || []).forEach(function (item) { labels.push(item.hora); dadosTemperatura.push(Number(item.temperatura_media)); });
-    var chart = new Chart(ctx, { type: "line", data: { labels: labels, datasets: [{ label: "Temperatura (°C)", data: dadosTemperatura, borderColor: "rgb(199, 52, 52)", backgroundColor: "rgba(199, 52, 52, 0.15)", fill: true, tension: 0.35 }] }, options: { responsive: true, maintainAspectRatio: false, scales: { y: { title: { display: true, text: "°C" } } } } });
-    window.__charts[canvasId] = chart;
-  }
+    let chartTemp = null;
+    let chartHum = null;
+    let sensorAtualId = null;
 
-  function renderizarGraficoUmidade(medias, canvasId) {
-    var ctx = document.getElementById(canvasId);
-    if (!ctx) return;
-    window.__charts = window.__charts || {};
-    if (window.__charts[canvasId]) { try { window.__charts[canvasId].destroy(); } catch(e) { console.warn('erro ao destruir chart existente', e); } delete window.__charts[canvasId]; }
-    var labels = []; var dadosUmidade = [];
-    (medias || []).forEach(function (item) { labels.push(item.hora); dadosUmidade.push(Number(item.umidade_media)); });
-    var chart = new Chart(ctx, { type: "line", data: { labels: labels, datasets: [{ label: "Umidade (%)", data: dadosUmidade, borderColor: "#1f7a8c", backgroundColor: "rgba(31, 122, 140, 0.12)", fill: true, tension: 0.3 }] }, options: { responsive: true, maintainAspectRatio: false, scales: { y: { title: { display: true, text: "%" } } } } });
-    window.__charts[canvasId] = chart;
-  }
-
-  function renderizarStats(medias) {
-    if (!medias || medias.length === 0) return;
-    var maxTemp = -Infinity, minTemp = Infinity, maxUmidade = -Infinity, minUmidade = Infinity;
-    (medias || []).forEach(function (item) { var temperatura = Number(item.temperatura_media); var umidade = Number(item.umidade_media); if (temperatura > maxTemp) maxTemp = temperatura; if (temperatura < minTemp) minTemp = temperatura; if (umidade > maxUmidade) maxUmidade = umidade; if (umidade < minUmidade) minUmidade = umidade; });
-    var stats = document.querySelector('.stats'); if (!stats) return; var valores = stats.querySelectorAll('.big'); if (valores.length > 0) valores[0].innerHTML = maxTemp.toFixed(1) + ' °C'; if (valores.length > 1) valores[1].innerHTML = minTemp.toFixed(1) + ' °C'; if (valores.length > 2) valores[2].innerHTML = maxUmidade.toFixed(0) + '%'; if (valores.length > 3) valores[3].innerHTML = minUmidade.toFixed(0) + '%';
-  }
-
-  // sensor2.js - moved from inline script in public/dashboard/sensor2.html
-  function obterIdSensor() {
-    var parametros = new URLSearchParams(window.location.search);
-    var idSensor = parametros.get("sensor");
-    if (idSensor) return idSensor;
-
-    var idSalvo = sessionStorage.ID_SENSOR_SENSOR;
-    if (idSalvo) return idSalvo;
-
-    return "11";
-  }
-
-  console.log('[sensor2] script carregado');
-  console.log('[sensor2] AQUARIOS raw =', sessionStorage.AQUARIOS);
-  console.log('[sensor2] canvas chart-temp exists?', !!document.getElementById('chart-temp'));
-  console.log('[sensor2] canvas chart-hum exists?', !!document.getElementById('chart-hum'));
-
-  function obterIdVinhedo() {
-    var parametros = new URLSearchParams(window.location.search);
-    var idVinhedo = parametros.get("vinhedo");
-    if (idVinhedo) return idVinhedo;
-
-    var aquarios = [];
-    try {
-        aquarios = JSON.parse(sessionStorage.AQUARIOS) || [];
-    } catch (erro) {
-        aquarios = [];
+    function obterIdVinhedoSessao() {
+      try {
+        const vinhedos = JSON.parse(sessionStorage.AQUARIOS || "[]");
+        if (vinhedos.length > 0) return vinhedos[0].id;
+      } catch (e) {
+        console.error(e);
+      }
+      return null;
     }
 
-    if (aquarios.length > 0) return aquarios[0].id;
+    function criarGrafico(id, titulo, cor, maximo, passo) {
+      const canvas = document.getElementById(id);
+      if (!canvas) return null;
 
-    return "4";
-  }
-
-  function classeStatus(status) {
-    if (status === "Crítico") return "crit";
-    if (status === "Atenção") return "warn";
-    return "ok";
-  }
-
-  function carregarDadosSensor() {
-    var idSensor = obterIdSensor();
-
-    console.log('[sensor2] fetch ->', `/dashboard/sensor/${idSensor}`);
-    return fetch(`/dashboard/sensor/${idSensor}`)
-        .then(function (resposta) {
-            if (!resposta.ok) {
-                return resposta.text().then(function (txt) {
-                    console.error('[sensor2] non-ok response body:', txt);
-                    throw new Error('Erro ao buscar os dados do sensor');
-                });
+      return new Chart(canvas, {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [{
+            label: titulo,
+            data: [],
+            borderColor: cor,
+            backgroundColor: cor,
+            borderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            pointBackgroundColor: cor,
+            tension: 0.25
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { intersect: false, mode: 'index' },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#151310',
+              titleColor: '#e6dfd5',
+              bodyColor: '#e6dfd5',
+              borderColor: '#27221d',
+              borderWidth: 1,
+              padding: 10
             }
-            return resposta.clone().text().then(function (txt) {
-                try {
-                    return JSON.parse(txt);
-                } catch (err) {
-                    console.error('[sensor2] json parse error, body:', txt);
-                    throw err;
-                }
-            });
-        })
-        .then(function (dados) {
-            var sensor = dados[0];
-            if (!sensor) {
-                document.getElementById("tempoSensor").innerHTML = "0 min";
-                return;
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(255, 255, 255, 0.05)' },
+              ticks: { color: '#958c82', font: { family: 'Manrope', size: 11 } }
+            },
+            y: {
+              min: 0,
+              max: maximo,
+              ticks: {
+                stepSize: passo,
+                color: '#958c82',
+                font: { family: 'Manrope', size: 11 }
+              },
+              grid: { color: 'rgba(255, 255, 255, 0.05)' }
             }
-
-            var classe = classeStatus(sensor.status);
-
-            var meta = document.querySelector(".meta");
-            if (meta) {
-                meta.innerHTML = "Temperatura e umidade do solo e do ar · Atualizado em " + new Date(sensor.dt_registro).toLocaleString("pt-BR");
-            }
-
-            var weather = document.querySelector(".weather strong");
-            if (weather) {
-                weather.innerHTML = Number(sensor.temperatura).toFixed(1) + " °C";
-            }
-
-            var pill = document.querySelector("h1 .pill");
-            if (pill) {
-                pill.className = "pill " + classe;
-                pill.innerHTML = "● " + sensor.status;
-            }
-
-            var alerta = document.getElementById("alertaSensor");
-            if (alerta) {
-                alerta.className = "alert " + classe;
-                if (sensor.status === "Crítico" || sensor.status === "Atenção") {
-                    alerta.style.display = "";
-                    alerta.querySelector("h2").innerHTML = sensor.status === "Crítico"
-                        ? "Condições fora da faixa ideal"
-                        : "Condições em atenção";
-                    alerta.querySelector("p").innerHTML = sensor.status === "Crítico"
-                        ? "Temperatura e umidade acima do limite ideal. Vistoriar ainda hoje."
-                        : "Parâmetros fora da faixa ideal. Verificar o sensor.";
-                } else {
-                    alerta.style.display = "none";
-                }
-            }
-
-            var tempSensor = document.getElementById("tempSensor");
-            if (tempSensor) {
-                tempSensor.innerHTML = Number(sensor.temperatura).toFixed(1) + " °C <span class='" + classe + "'>" + sensor.status + "</span>";
-            }
-
-            var humSensor = document.getElementById("humSensor");
-            if (humSensor) {
-                humSensor.innerHTML = Number(sensor.umidade).toFixed(0) + "% <span class='" + classe + "'>" + sensor.status + "</span>";
-            }
-
-            var minutosFora = sensor.status === "Ideal"
-                ? 0
-                : Math.round((Date.now() - new Date(sensor.dt_registro).getTime()) / 60000);
-            var tempoSensor = document.getElementById("tempoSensor");
-            if (tempoSensor) {
-                tempoSensor.innerHTML = minutosFora + " min";
-            }
-        });
-  }
-
-  function carregarHistoricoSensor() {
-    var idSensor = obterIdSensor();
-
-    console.log('[sensor2] fetch ->', `/dashboard/sensor/${idSensor}/historico`);
-    return fetch(`/dashboard/sensor/${idSensor}/historico`)
-        .then(function (resposta) {
-            if (!resposta.ok) {
-                return resposta.text().then(function (txt) {
-                    console.error('[sensor2] historico non-ok response body:', txt);
-                    throw new Error('Erro ao buscar o historico do sensor');
-                });
-            }
-            return resposta.clone().text().then(function (txt) {
-                try {
-                    return JSON.parse(txt);
-                } catch (err) {
-                    console.error('[sensor2] historico json parse error, body:', txt);
-                    throw err;
-                }
-            });
-        })
-        .then(function (dados) {
-            var tbody = document.getElementById("historicoSensorBody");
-            if (!tbody) return;
-
-            tbody.innerHTML = "";
-
-            (dados || []).forEach(function (leitura) {
-                var linha = document.createElement("tr");
-
-                var horario = document.createElement("th");
-                horario.scope = "row";
-                horario.innerHTML = leitura.momento_grafico || "-";
-
-                var temperatura = document.createElement("td");
-                temperatura.innerHTML = Number(leitura.temperatura).toFixed(1) + " °C";
-
-                var umidade = document.createElement("td");
-                umidade.innerHTML = Number(leitura.umidade).toFixed(0) + "%";
-
-                var situacao = document.createElement("td");
-                situacao.innerHTML = '<span class="st ' + classeStatus(leitura.status) + '">' + leitura.status + "</span>";
-
-                linha.appendChild(horario);
-                linha.appendChild(temperatura);
-                linha.appendChild(umidade);
-                linha.appendChild(situacao);
-
-                tbody.appendChild(linha);
-            });
-
-            var ultimaCondicao = (dados || []).find(function (leitura) {
-                return leitura.status === "Ideal";
-            });
-
-            var ultimaCondicaoEl = document.getElementById("ultimaCondicaoSensor");
-            if (ultimaCondicaoEl) {
-                ultimaCondicaoEl.innerHTML = ultimaCondicao && ultimaCondicao.dt_registro
-                    ? new Date(ultimaCondicao.dt_registro).toLocaleString("pt-BR")
-                    : "-";
-            }
-        });
-  }
-
-  function carregarGraficosSensor() {
-    var idVinhedo = obterIdVinhedo();
-
-    console.log('[sensor2] fetch ->', `/dashboard/medias/${idVinhedo}`);
-    return fetch(`/dashboard/medias/${idVinhedo}`)
-        .then(function (resposta) {
-            console.log('[sensor2] medias status', resposta.status);
-            return resposta.clone().text().then(function(txt){
-                console.log('[sensor2] medias body:', txt);
-                if (!txt || txt.trim().length === 0) {
-                    console.warn('[sensor2] medias returned empty body; using []');
-                    return [];
-                }
-                try { return JSON.parse(txt); } catch(err){ console.error('[sensor2] medias json parse error, body:', txt); throw err; }
-            });
-        })
-        .then(function (medias) {
-            // antes de criar, garantir destruição de charts anteriores
-            window.__charts = window.__charts || {};
-            if (window.__charts['chart-temp']) { try { window.__charts['chart-temp'].destroy(); } catch(e){}; delete window.__charts['chart-temp']; }
-            if (window.__charts['chart-hum']) { try { window.__charts['chart-hum'].destroy(); } catch(e){}; delete window.__charts['chart-hum']; }
-
-            renderizarGraficoTemperatura(medias, "chart-temp");
-            renderizarGraficoUmidade(medias, "chart-hum");
-        });
-  }
-
-  function carregarSensor() {
-    return Promise.all([
-        carregarDadosSensor(),
-        carregarHistoricoSensor(),
-        carregarGraficosSensor()
-    ]);
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    // se não houver aquários/vinhedos na sessão, não tenta carregar gráficos
-    var aquarios = [];
-    try {
-        aquarios = JSON.parse(sessionStorage.AQUARIOS || '[]') || [];
-    } catch (e) {
-        aquarios = [];
+          }
+        }
+      });
     }
 
-    if (!aquarios.length) {
-        console.warn('[sensor2] Nenhum vinhedo em sessionStorage; abortando carregamento de gráficos');
-        var el = document.getElementById('dashboard-empty');
-        if (el) el.style.display = '';
+    function atualizarAlertaFungo(tipo, temp, umid) {
+      const card = document.getElementById('fungusAlert');
+      const nome = document.getElementById('fungusName');
+      const status = document.getElementById('fungusStatus');
+      const mensagem = document.getElementById('fungusMessage');
+      const descricao = document.getElementById('fungusDescription');
+      const leituras = document.getElementById('fungusReadings');
+      const acao = document.getElementById('fungusAction');
+      if (!card) return;
+
+      const tempFormatada = temp.toFixed(1).replace('.', ',');
+      const umidFormatada = Math.round(umid);
+
+      const configuracoes = {
+        mildio: {
+          classe: 'fungus-alert--mildio',
+          nome: 'Míldio',
+          status: 'CONDIÇÕES FAVORÁVEIS',
+          mensagem: 'Condições favoráveis ao desenvolvimento do míldio',
+          descricao: 'As leituras atuais de temperatura (18 a 25 °C) e umidade (≥ 90%) atendem aos critérios de atenção para este fungo.',
+          leituras: `<div><span>Temperatura</span><strong>${tempFormatada} °C</strong><small>Faixa favorável (18–25 °C)</small></div><div><span>Umidade</span><strong>${umidFormatada}%</strong><small>Igual ou acima de 90%</small></div>`,
+          acao: 'Priorize a inspeção das plantas deste setor e avalie o manejo conforme o protocolo técnico da propriedade.'
+        },
+        oidio: {
+          classe: 'fungus-alert--oidio',
+          nome: 'Oídio',
+          status: 'CONDIÇÕES FAVORÁVEIS',
+          mensagem: 'Condições favoráveis ao desenvolvimento do oídio',
+          descricao: 'As leituras atuais de temperatura (> 25 °C) e umidade (< 60%) atendem aos critérios de atenção para este fungo.',
+          leituras: `<div><span>Temperatura</span><strong>${tempFormatada} °C</strong><small>Acima de 25 °C</small></div><div><span>Umidade</span><strong>${umidFormatada}%</strong><small>Abaixo de 60%</small></div>`,
+          acao: 'Inspecione as plantas deste setor, observe sinais característicos de oídio e siga o protocolo técnico da propriedade.'
+        }
+      };
+
+      const dados = configuracoes[tipo];
+      if (!dados) {
+        card.hidden = true;
         return;
+      }
+
+      card.hidden = false;
+      card.classList.remove('fungus-alert--mildio', 'fungus-alert--oidio');
+      card.classList.add(dados.classe);
+      nome.textContent = dados.nome;
+      status.textContent = dados.status;
+      mensagem.textContent = dados.mensagem;
+      descricao.textContent = dados.descricao;
+      leituras.innerHTML = dados.leituras;
+      acao.textContent = dados.acao;
     }
 
-    carregarSensor();
-  });
+    function carregarDadosSensor(idSensor) {
+      if (!idSensor) return;
 
-  })();
-  /* END inlined sensor2.js */
+      fetch(`/dashboard/sensor/${idSensor}`)
+        .then(res => {
+          if (!res.ok) throw new Error('Erro ao carregar sensor');
+          return res.json();
+        })
+        .then(dados => {
+          const s = dados.sensor;
+          const atual = dados.atual;
+
+          document.getElementById('sensorBreadcrumbs').innerHTML =
+            `<span class="icon">🌿</span> ${s.nomeVinhedo}  •  ${s.nomeSetor}  •  Sensor: ${s.numeroSerie}`;
+
+          document.getElementById('metaSetor').textContent = s.nomeSetor;
+          document.getElementById('metaSensor').textContent = `Sensor ${s.numeroSerie}`;
+          document.getElementById('metaStatus').innerHTML = s.ativo
+            ? '<i></i> Ativo'
+            : '<i style="background:#ef4444;"></i> Inativo';
+
+          document.getElementById('kpiAlertasSensor').textContent = dados.alertas24h;
+
+          if (atual) {
+            document.getElementById('kpiTemp').innerHTML = `${atual.temperatura.toFixed(1).replace('.', ',')} <small>°C</small>`;
+            document.getElementById('kpiHum').innerHTML = `${Math.round(atual.umidade)} <small>%</small>`;
+            document.getElementById('sensorLastUpdate').textContent = `🕒 Última atualização: ${atual.dataCompleta}`;
+            document.getElementById('metaUltimaLeitura').textContent = `Última leitura: ${atual.horaCurta}`;
+
+            let tipoFungo = null;
+            let condicaoTexto = 'Condição Ideal';
+
+            if (atual.temperatura >= 18 && atual.temperatura <= 25 && atual.umidade >= 90) {
+              tipoFungo = 'mildio';
+              condicaoTexto = 'Risco de Míldio';
+            } else if (atual.temperatura > 25 && atual.umidade < 60) {
+              tipoFungo = 'oidio';
+              condicaoTexto = 'Risco de Oídio';
+            } else if (atual.temperatura < 10 || atual.temperatura > 30 || atual.umidade < 50 || atual.umidade > 90) {
+              condicaoTexto = 'Crítica';
+            } else if (atual.temperatura < 15 || atual.temperatura > 25 || atual.umidade < 60 || atual.umidade > 80) {
+              condicaoTexto = 'Atenção';
+            }
+
+            document.getElementById('kpiCondicaoSensor').textContent = condicaoTexto;
+            atualizarAlertaFungo(tipoFungo, atual.temperatura, atual.umidade);
+          } else {
+            document.getElementById('kpiTemp').innerHTML = `-- <small>°C</small>`;
+            document.getElementById('kpiHum').innerHTML = `-- <small>%</small>`;
+            document.getElementById('kpiCondicaoSensor').textContent = 'Sem leitura';
+            document.getElementById('metaUltimaLeitura').textContent = 'Última leitura: --';
+            atualizarAlertaFungo(null, 0, 0);
+          }
+
+          const labels = dados.historico.map(h => h.label);
+          chartTemp.data.labels = labels;
+          chartTemp.data.datasets[0].data = dados.historico.map(h => h.temperatura);
+          chartTemp.update();
+
+          chartHum.data.labels = labels;
+          chartHum.data.datasets[0].data = dados.historico.map(h => h.umidade);
+          chartHum.update();
+        })
+        .catch(err => console.error(err));
+    }
+
+    function trocarSensor(novoId) {
+      sensorAtualId = novoId;
+      carregarDadosSensor(sensorAtualId);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!sessionStorage.ID_USUARIO) {
+        window.location.href = '../login.html';
+        return;
+      }
+
+      chartTemp = criarGrafico('chartTemperatura', 'Temperatura (°C)', '#34d399', 50, 10);
+      chartHum = criarGrafico('chartUmidade', 'Umidade (%)', '#ec4899', 100, 20);
+
+      const idVinhedo = obterIdVinhedoSessao();
+      if (!idVinhedo) return;
+
+      fetch(`/dashboard/sensores/${idVinhedo}`)
+        .then(res => res.json())
+        .then(lista => {
+          const select = document.getElementById('selectSensor');
+          const comSensor = lista.filter(item => item.idSensor);
+
+          if (comSensor.length === 0) {
+            select.innerHTML = '<option value="">Nenhum sensor cadastrado</option>';
+            return;
+          }
+
+          select.innerHTML = comSensor.map(item =>
+            `<option value="${item.idSensor}">${item.nomeVinhedo} • ${item.nomeSetor} (${item.numeroSerie})</option>`
+          ).join('');
+
+          const params = new URLSearchParams(window.location.search);
+          const idUrl = params.get('idSensor');
+          sensorAtualId = idUrl || comSensor[0].idSensor;
+          select.value = sensorAtualId;
+
+          carregarDadosSensor(sensorAtualId);
+          setInterval(() => carregarDadosSensor(sensorAtualId), 5000);
+        })
+        .catch(err => console.error('Erro ao carregar lista de sensores:', err));
+    });
   </script>
-  <!-- Os graficos do sensor sao montados via sensor2.js -->
-
-<!-- O grafico de umidade do sensor e montado via sensor2.js -->
-  <script src="./../js/dashboard.js" defer></script>
-  <div id="dashboard-empty" class="dashboard-empty" style="display:none;">
-    <p>Não há vinhedos configurados para esta conta. <a href="../cadastro.html">Cadastre um vinhedo</a> para visualizar gráficos.</p>
-  </div>
 </body>
 
 </html>
-<script>
- function obterIdSensor() {
-    var parametros = new URLSearchParams(window.location.search);
-    var idSensor = parametros.get("sensor");
-    if (idSensor) return idSensor;
-
-    var idSalvo = sessionStorage.ID_SENSOR_SENSOR;
-    if (idSalvo) return idSalvo;
-
-    return "11";
-}
-
-console.log('[sensor2] script carregado');
-console.log('[sensor2] AQUARIOS raw =', sessionStorage.AQUARIOS);
-console.log('[sensor2] canvas chart-temp exists?', !!document.getElementById('chart-temp'));
-console.log('[sensor2] canvas chart-hum exists?', !!document.getElementById('chart-hum'));
-
-function obterIdVinhedo() {
-    var parametros = new URLSearchParams(window.location.search);
-    var idVinhedo = parametros.get("vinhedo");
-    if (idVinhedo) return idVinhedo;
-
-    var aquarios = [];
-    try {
-        aquarios = JSON.parse(sessionStorage.AQUARIOS) || [];
-    } catch (erro) {
-        aquarios = [];
-    }
-
-    if (aquarios.length > 0) return aquarios[0].id;
-
-    return "4";
-}
-
-function classeStatus(status) {
-    if (status === "Crítico") return "crit";
-    if (status === "Atenção") return "warn";
-    return "ok";
-}
-
-function carregarDadosSensor() {
-    var idSensor = obterIdSensor();
-
-    console.log('[sensor2] fetch ->', `/dashboard/sensor/${idSensor}`);
-    return fetch(`/dashboard/sensor/${idSensor}`)
-        .then(function (resposta) {
-            if (!resposta.ok) {
-                return resposta.text().then(function (txt) {
-                    console.error('[sensor2] non-ok response body:', txt);
-                    throw new Error('Erro ao buscar os dados do sensor');
-                });
-            }
-            // clonar resposta para permitir leitura segura do texto em caso de parse falhar
-            return resposta.clone().text().then(function (txt) {
-                try {
-                    return JSON.parse(txt);
-                } catch (err) {
-                    console.error('[sensor2] json parse error, body:', txt);
-                    throw err;
-                }
-            });
-        })
-        .then(function (dados) {
-            var sensor = dados[0];
-            if (!sensor) {
-                document.getElementById("tempoSensor").innerHTML = "0 min";
-                return;
-            }
-
-            var classe = classeStatus(sensor.status);
-
-            var meta = document.querySelector(".meta");
-            if (meta) {
-                meta.innerHTML = "Temperatura e umidade do solo e do ar · Atualizado em " + new Date(sensor.dt_registro).toLocaleString("pt-BR");
-            }
-
-            var weather = document.querySelector(".weather strong");
-            if (weather) {
-                weather.innerHTML = Number(sensor.temperatura).toFixed(1) + " °C";
-            }
-
-            var pill = document.querySelector("h1 .pill");
-            if (pill) {
-                pill.className = "pill " + classe;
-                pill.innerHTML = "● " + sensor.status;
-            }
-
-            var alerta = document.getElementById("alertaSensor");
-            if (alerta) {
-                alerta.className = "alert " + classe;
-                if (sensor.status === "Crítico" || sensor.status === "Atenção") {
-                    alerta.style.display = "";
-                    alerta.querySelector("h2").innerHTML = sensor.status === "Crítico"
-                        ? "Condições fora da faixa ideal"
-                        : "Condições em atenção";
-                    alerta.querySelector("p").innerHTML = sensor.status === "Crítico"
-                        ? "Temperatura e umidade acima do limite ideal. Vistoriar ainda hoje."
-                        : "Parâmetros fora da faixa ideal. Verificar o sensor.";
-                } else {
-                    alerta.style.display = "none";
-                }
-            }
-
-            var tempSensor = document.getElementById("tempSensor");
-            if (tempSensor) {
-                tempSensor.innerHTML = Number(sensor.temperatura).toFixed(1) + " °C <span class='" + classe + "'>" + sensor.status + "</span>";
-            }
-
-            var humSensor = document.getElementById("humSensor");
-            if (humSensor) {
-                humSensor.innerHTML = Number(sensor.umidade).toFixed(0) + "% <span class='" + classe + "'>" + sensor.status + "</span>";
-            }
-
-            var minutosFora = sensor.status === "Ideal"
-                ? 0
-                : Math.round((Date.now() - new Date(sensor.dt_registro).getTime()) / 60000);
-            var tempoSensor = document.getElementById("tempoSensor");
-            if (tempoSensor) {
-                tempoSensor.innerHTML = minutosFora + " min";
-            }
-        });
-}
-
-function carregarHistoricoSensor() {
-    var idSensor = obterIdSensor();
-
-    console.log('[sensor2] fetch ->', `/dashboard/sensor/${idSensor}/historico`);
-    return fetch(`/dashboard/sensor/${idSensor}/historico`)
-        .then(function (resposta) {
-            if (!resposta.ok) {
-                return resposta.text().then(function (txt) {
-                    console.error('[sensor2] historico non-ok response body:', txt);
-                    throw new Error('Erro ao buscar o historico do sensor');
-                });
-            }
-            return resposta.clone().text().then(function (txt) {
-                try {
-                    return JSON.parse(txt);
-                } catch (err) {
-                    console.error('[sensor2] historico json parse error, body:', txt);
-                    throw err;
-                }
-            });
-        })
-        .then(function (dados) {
-            var tbody = document.getElementById("historicoSensorBody");
-            if (!tbody) return;
-
-            tbody.innerHTML = "";
-
-            (dados || []).forEach(function (leitura) {
-                var linha = document.createElement("tr");
-
-                var horario = document.createElement("th");
-                horario.scope = "row";
-                horario.innerHTML = leitura.momento_grafico || "-";
-
-                var temperatura = document.createElement("td");
-                temperatura.innerHTML = Number(leitura.temperatura).toFixed(1) + " °C";
-
-                var umidade = document.createElement("td");
-                umidade.innerHTML = Number(leitura.umidade).toFixed(0) + "%";
-
-                var situacao = document.createElement("td");
-                situacao.innerHTML = '<span class="st ' + classeStatus(leitura.status) + '">' + leitura.status + "</span>";
-
-                linha.appendChild(horario);
-                linha.appendChild(temperatura);
-                linha.appendChild(umidade);
-                linha.appendChild(situacao);
-
-                tbody.appendChild(linha);
-            });
-
-            var ultimaCondicao = (dados || []).find(function (leitura) {
-                return leitura.status === "Ideal";
-            });
-
-            var ultimaCondicaoEl = document.getElementById("ultimaCondicaoSensor");
-            if (ultimaCondicaoEl) {
-                ultimaCondicaoEl.innerHTML = ultimaCondicao && ultimaCondicao.dt_registro
-                    ? new Date(ultimaCondicao.dt_registro).toLocaleString("pt-BR")
-                    : "-";
-            }
-        });
-}
-
-function carregarGraficosSensor() {
-    var idVinhedo = obterIdVinhedo();
-
-    console.log('[sensor2] fetch ->', `/dashboard/medias/${idVinhedo}`);
-    return fetch(`/dashboard/medias/${idVinhedo}`)
-        .then(function (resposta) {
-            console.log('[sensor2] medias status', resposta.status);
-            return resposta.clone().text().then(function(txt){
-                console.log('[sensor2] medias body:', txt);
-                if (!txt || txt.trim().length === 0) {
-                    console.warn('[sensor2] medias returned empty body; using []');
-                    return [];
-                }
-                try { return JSON.parse(txt); } catch(err){ console.error('[sensor2] medias json parse error, body:', txt); throw err; }
-            });
-        })
-        .then(function (medias) {
-            // antes de criar, garantir destruição de charts anteriores
-            window.__charts = window.__charts || {};
-            if (window.__charts['chart-temp']) { try { window.__charts['chart-temp'].destroy(); } catch(e){}; delete window.__charts['chart-temp']; }
-            if (window.__charts['chart-hum']) { try { window.__charts['chart-hum'].destroy(); } catch(e){}; delete window.__charts['chart-hum']; }
-
-            renderizarGraficoTemperatura(medias, "chart-temp");
-            renderizarGraficoUmidade(medias, "chart-hum");
-        });
-}
-
-function carregarSensor() {
-    return Promise.all([
-        carregarDadosSensor(),
-        carregarHistoricoSensor(),
-        carregarGraficosSensor()
-    ]);
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-    // se não houver aquários/vinhedos na sessão, não tenta carregar gráficos
-    var aquarios = [];
-    try {
-        aquarios = JSON.parse(sessionStorage.AQUARIOS || '[]') || [];
-    } catch (e) {
-        aquarios = [];
-    }
-
-    if (!aquarios.length) {
-        console.warn('[sensor2] Nenhum vinhedo em sessionStorage; abortando carregamento de gráficos');
-        var el = document.getElementById('dashboard-empty');
-        if (el) el.style.display = '';
-        return;
-    }
-
-    carregarSensor();
-});

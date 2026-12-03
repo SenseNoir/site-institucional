@@ -1,4 +1,4 @@
-DROP DATABASE IF EXISTS SenseNoir;
+
 CREATE DATABASE SenseNoir;
 USE SenseNoir;
 
@@ -362,3 +362,30 @@ INSERT INTO leitura_sensor (fk_sensor, temperatura, umidade)
 SELECT id_sensor, 23.50, 65
 FROM sensor
 WHERE numero_serie = 'DHT-4002';
+
+-- todo setor novo ganha um sensor simulado
+CREATE TRIGGER trg_setor_sensor AFTER INSERT ON setor
+FOR EACH ROW
+    INSERT INTO sensor (numero_serie, fk_setor, dt_instalacao)
+    VALUES (CONCAT('SIM-', NEW.id_setor), NEW.id_setor, CURDATE());
+
+-- setores que já existem sem sensor
+INSERT INTO sensor (numero_serie, fk_setor, dt_instalacao)
+SELECT CONCAT('SIM-', st.id_setor), st.id_setor, CURDATE()
+FROM setor st
+LEFT JOIN sensor s ON s.fk_setor = st.id_setor
+WHERE s.id_sensor IS NULL;
+
+USE SenseNoir;
+
+SELECT v.id_vinhedo, v.nome_vinhedo,
+       COUNT(DISTINCT st.id_setor) AS setores,
+       COUNT(DISTINCT s.id_sensor) AS sensores,
+       COUNT(l.id_leitura) AS leituras,
+       MAX(l.dt_registro) AS ultima,
+       NOW() AS agora
+FROM vinhedo v
+LEFT JOIN setor st ON st.fk_vinhedo = v.id_vinhedo
+LEFT JOIN sensor s ON s.fk_setor = st.id_setor
+LEFT JOIN leitura_sensor l ON l.fk_sensor = s.id_sensor
+GROUP BY v.id_vinhedo, v.nome_vinhedo;

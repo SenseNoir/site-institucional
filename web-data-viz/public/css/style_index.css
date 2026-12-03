@@ -66,9 +66,23 @@ body {
     box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
 }
 
-.rodape p {
-    margin: 8px 0;
+footer {
+    font-style: var(--wine);
+    font-family: 'Cormorant Garamond', sans-serif;
+    text-align: center;
+    padding: 32px 24px;
+    background: linear-gradient(70deg, #21191a, #21191a);
+    
+    border-top: 1px solid linear-gradient(70deg, #21191a, #21191a) ;
+    
 }
+
+footer p {
+    color: #fff;
+    text-decoration: none;
+}
+
+
 
 .rodape-marca {
     font-size: 28px;

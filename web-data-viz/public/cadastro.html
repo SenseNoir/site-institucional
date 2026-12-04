@@ -220,7 +220,7 @@
         botao.disabled = true;
         botao.innerHTML = "Cadastrando...";
 
-        fetch("http://localhost:3333/empresas/cadastrar", {
+        fetch("/empresas/cadastrar", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -273,7 +273,7 @@
         let erro = document.getElementById("msg_erro_empresa");
         let botao = document.getElementById("btn_cadastrar_empresa");
 
-        fetch("http://localhost:3333/usuarios/cadastrar", {
+        fetch("/usuarios/cadastrar", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

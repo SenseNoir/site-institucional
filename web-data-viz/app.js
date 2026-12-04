@@ -17,12 +17,11 @@
 
     var indexRouter = require("./src/routes/index");
     var usuarioRouter = require("./src/routes/usuarios");
-    var avisosRouter = require("./src/routes/avisos");
     var medidasRouter = require("./src/routes/medidas");
     var dashboardRouter = require("./src/routes/dashboard");
-    var aquariosRouter = require("./src/routes/aquarios");
     var empresasRouter = require("./src/routes/empresas");
     var registroRouter = require("./src/routes/registro");
+    var vinhedoRouter = require("./src/routes/vinhedo");
 
 
     app.use(express.json());
@@ -34,10 +33,8 @@
 
     app.use("/", indexRouter);
     app.use("/usuarios", usuarioRouter);
-    app.use("/avisos", avisosRouter);
     app.use("/medidas", medidasRouter);
     app.use("/dashboard", dashboardRouter);
-    app.use("/aquarios", aquariosRouter);
     app.use("/empresas", empresasRouter);
     app.use("/registro", registroRouter);
     app.use("/vinhedos", vinhedoRouter);
@@ -53,6 +50,68 @@
         }
         next(err);
     });
+
+    // Replicação automática do sensor físico (13) para TODOS os sensores cadastrados no banco
+var database = require("./src/database/config");
+var ultimoIdSensor13 = null;
+
+setInterval(function () {
+    var sqlBusca = `
+        SELECT id_leitura, temperatura, umidade
+        FROM leitura_sensor
+        WHERE fk_sensor = 13
+        ORDER BY id_leitura DESC
+        LIMIT 1;
+    `;
+
+    database.executar(sqlBusca).then(function (resultado) {
+        if (resultado.length === 0) return;
+
+        var leituraAtual = resultado[0];
+
+        if (ultimoIdSensor13 === null) {
+            ultimoIdSensor13 = leituraAtual.id_leitura;
+            return;
+        }
+
+        if (leituraAtual.id_leitura > ultimoIdSensor13) {
+            ultimoIdSensor13 = leituraAtual.id_leitura;
+
+            var tempBase = Number(leituraAtual.temperatura);
+            var umidBase = Number(leituraAtual.umidade);
+
+            database.executar("SELECT id_sensor FROM sensor WHERE id_sensor <> 13;").then(function (sensores) {
+                if (sensores.length === 0) return;
+
+                var valores = [];
+                for (var i = 0; i < sensores.length; i++) {
+                    var idSensor = sensores[i].id_sensor;
+                    var varT = (Math.random() * 2.6) - 1.3;
+                    var varU = (Math.random() * 14) - 7;
+
+                    var tempSim = Number((tempBase + varT).toFixed(2));
+                    var umidSim = Number((umidBase + varU).toFixed(2));
+
+                    if (umidSim < 0) umidSim = 0;
+                    if (umidSim > 100) umidSim = 100;
+
+                    valores.push(`(${idSensor}, ${tempSim}, ${umidSim})`);
+                }
+
+                var sqlInsert = `
+                    INSERT INTO leitura_sensor (fk_sensor, temperatura, umidade)
+                    VALUES ${valores.join(", ")};
+                `;
+
+                return database.executar(sqlInsert);
+            }).catch(function (erro) {
+                console.error("Erro ao replicar leituras:", erro);
+            });
+        }
+    }).catch(function (erro) {
+        console.error("Erro ao monitorar sensor 13:", erro);
+    });
+}, 5000);
 
     app.listen(PORTA_APP, function () {
         console.log(`

@@ -150,7 +150,7 @@
         botao.disabled = true;
         botao.innerHTML = "Cadastrando...";
 
-        fetch("http://localhost:3333/vinhedos/cadastrar", {
+        fetch("/vinhedos/cadastrar", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

@@ -218,6 +218,16 @@
       const canvas = document.getElementById(id);
       if (!canvas) return null;
 
+      const ctx = canvas.getContext('2d');
+      const gradiente = ctx.createLinearGradient(0, 0, 0, 260);
+      if (cor === '#34d399') {
+        gradiente.addColorStop(0, 'rgba(52, 211, 153, 0.25)');
+        gradiente.addColorStop(1, 'rgba(52, 211, 153, 0.0)');
+      } else {
+        gradiente.addColorStop(0, 'rgba(236, 72, 153, 0.25)');
+        gradiente.addColorStop(1, 'rgba(236, 72, 153, 0.0)');
+      }
+
       return new Chart(canvas, {
         type: 'line',
         data: {
@@ -226,12 +236,16 @@
             label: titulo,
             data: [],
             borderColor: cor,
-            backgroundColor: cor,
-            borderWidth: 2,
-            pointRadius: 4,
+            backgroundColor: gradiente,
+            fill: true,
+            borderWidth: 2.5,
+            pointRadius: 3.5,
             pointHoverRadius: 6,
-            pointBackgroundColor: cor,
-            tension: 0.25
+            pointBackgroundColor: '#151310',
+            pointBorderColor: cor,
+            pointBorderWidth: 2,
+            pointHoverBackgroundColor: cor,
+            tension: 0.38
           }]
         },
         options: {
@@ -242,27 +256,36 @@
             legend: { display: false },
             tooltip: {
               backgroundColor: '#151310',
-              titleColor: '#e6dfd5',
+              titleColor: '#f3efe6',
               bodyColor: '#e6dfd5',
-              borderColor: '#27221d',
+              borderColor: '#2e2822',
               borderWidth: 1,
-              padding: 10
+              padding: 10,
+              cornerRadius: 8
             }
           },
           scales: {
             x: {
-              grid: { color: 'rgba(255, 255, 255, 0.05)' },
-              ticks: { color: '#958c82', font: { family: 'Manrope', size: 11 } }
+              grid: { display: false },
+              border: { color: '#27221d' },
+              ticks: {
+                color: '#958c82',
+                maxTicksLimit: 7,
+                font: { family: 'Manrope', size: 11 }
+              }
             },
             y: {
-              min: 0,
-              max: maximo,
+              suggestedMin: maximo === 50 ? 15 : 35,
+              suggestedMax: maximo === 50 ? 32 : 100,
+              grace: '12%',
+              border: { display: false },
               ticks: {
-                stepSize: passo,
                 color: '#958c82',
                 font: { family: 'Manrope', size: 11 }
               },
-              grid: { color: 'rgba(255, 255, 255, 0.05)' }
+              grid: {
+                color: 'rgba(255, 255, 255, 0.05)'
+              }
             }
           }
         }

@@ -29,19 +29,37 @@
       </div>
 
       <nav class="nav-menu">
-        <a href="sensor2.html" class="nav-item active">
-          <span class="icon">🏠</span> Visão geral
+        <a href="./index.html" class="nav-item active">
+          <span class="icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+            </svg>
+          </span>
+          Visão geral
         </a>
         <a href="sensor2.html" class="nav-item">
-          <span class="icon">📍</span> Setores e sensores
+          <span class="icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 21c-4.97-4.68-8-8.18-8-11.5a8 8 0 1 1 16 0c0 3.32-3.03 6.82-8 11.5z" />
+              <circle cx="12" cy="9.5" r="2.5" />
+            </svg>
+          </span>
+          Setores e sensores
         </a>
-
         <a href="https://sense-noir.atlassian.net/servicedesk/customer/portal/1" target="_blank"
           rel="noopener noreferrer" class="nav-item">
-          <span class="icon">🎧</span> Suporte
+          <span class="icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+            </svg>
+          </span>
+          Suporte
         </a>
       </nav>
-
     </aside>
 
     <!-- Conteúdo Principal Dashboard Fixa -->
@@ -54,15 +72,20 @@
         </div>
 
         <div class="header-status">
-          <span class="sectors-count" id="idSectorsCount">📊 0 setores monitorados</span>
-          <div class="last-update" id="idLastUpdate">🕒 Carregando atualização...</div>
+          <span class="sectors-count" id="idSectorsCount">0 setores monitorados</span>
+          <div class="last-update" id="idLastUpdate">Carregando atualização...</div>
         </div>
       </header>
 
-      <!-- Grid de KPIs -->
+      <!-- Grid de KPIs com ícones SVG no padrão Setores e Sensores -->
       <section class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-icon icon-mildio">🌱</div>
+          <div class="kpi-icon icon-mildio">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
           <div>
             <span class="kpi-label">Condições ideais</span>
             <div class="kpi-val"><span id="kpiIdeais">0</span> <small>setores</small></div>
@@ -71,7 +94,13 @@
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-icon icon-hum">⚠️</div>
+          <div class="kpi-icon icon-hum">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </div>
           <div>
             <span class="kpi-label">Atenção</span>
             <div class="kpi-val"><span id="kpiAtencao">0</span> <small>setores</small></div>
@@ -80,16 +109,24 @@
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-icon icon-alert">🚨</div>
+          <div class="kpi-icon icon-alert">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z" />
+            </svg>
+          </div>
           <div>
             <span class="kpi-label">Críticos</span>
-            <div class="kpi-val"><span id="kpiCriticos">0</span> <small>setor</small></div>
+            <div class="kpi-val"><span id="kpiCriticos">0</span> <small>setores</small></div>
             <span class="kpi-sub" id="subCriticos">0% do total</span>
           </div>
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-icon icon-fungi">🍇</div>
+          <div class="kpi-icon icon-fungi">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            </svg>
+          </div>
           <div>
             <span class="kpi-label">Alertas fúngicos</span>
             <div class="kpi-val"><span id="kpiAlertasTotal">0</span> <small>registros</small></div>
@@ -103,7 +140,7 @@
         <div class="dashboard-card">
           <div class="card-header">
             <div>
-              <h3 class="card-title">Histórico de alertas fúngicos <span class="info-icon">ⓘ</span></h3>
+              <h3 class="card-title">Histórico de alertas fúngicos <span class="info-icon" title="Registros que atingiram critérios de Míldio ou Oídio">ⓘ</span></h3>
               <p class="card-subtitle">Quantidade de alertas por dia e por tipo</p>
             </div>
           </div>
@@ -115,7 +152,7 @@
         <div class="dashboard-card">
           <div class="card-header">
             <div>
-              <h3 class="card-title">Distribuição dos alertas por tipo <span class="info-icon">ⓘ</span></h3>
+              <h3 class="card-title">Distribuição dos alertas por tipo <span class="info-icon" title="Proporção acumulada entre Míldio e Oídio">ⓘ</span></h3>
               <p class="card-subtitle">Total de registros de alertas fúngicos</p>
             </div>
           </div>
@@ -138,7 +175,6 @@
                   <th>Setor</th>
                   <th>Temperatura (°C)</th>
                   <th>Umidade (%)</th>
-                  <th>Condição ambiental</th>
                   <th>Risco fúngico</th>
                   <th>Última leitura</th>
                 </tr>
@@ -150,7 +186,7 @@
           </div>
           <div class="table-footer">
             <span id="idTableCount">Mostrando 0 de 0 setores</span>
-            <button class="btn-link">Ver todos os setores →</button>
+            <button class="btn-link" id="btnVerTodosSetores" onclick="alternarTodosSetores()">Ver todos os setores →</button>
           </div>
         </div>
 
@@ -163,39 +199,67 @@
           </div>
 
           <div class="criterios-list">
-            <div class="criterio-card mildio-card">
-              <div class="criterio-body">
-                <span class="criterio-icon">🍇</span>
-                <div>
-                  <h4 class="criterio-name">Míldio</h4>
-                  <ul>
-                    <li>Temperatura entre 18 e 25 °C</li>
-                    <li>Umidade igual ou superior a 90%</li>
-                  </ul>
-                </div>
-              </div>
-              <span class="badge-tag tag-mildio">Risco de Míldio</span>
+    <div class="criterio-card mildio-card">
+        <div class="criterio-body">
+            <span class="criterio-icon icon-mildio">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                </svg>
+            </span>
+            <div>
+                <h4>Míldio</h4>
+                <ul>
+                    <li>Temperatura favorável ao fungo: 20 °C a 22 °C</li>
+                    <li>Molhamento foliar: 2 a 4 h (umidade ≥ 80%)</li>
+                </ul>
             </div>
+        </div>
+        <span class="badge-tag tag-mildio">Risco de Míldio</span>
+    </div>
 
-            <div class="criterio-card oidio-card">
-              <div class="criterio-body">
-                <span class="criterio-icon">🍇</span>
-                <div>
-                  <h4 class="criterio-name">Oídio</h4>
-                  <ul>
-                    <li>Temperatura acima de 25 °C</li>
-                    <li>Umidade abaixo de 60%</li>
-                  </ul>
-                </div>
-              </div>
-              <span class="badge-tag tag-oidio">Risco de Oídio</span>
+    <div class="criterio-card oidio-card">
+        <div class="criterio-body">
+            <span class="criterio-icon icon-oidio">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                </svg>
+            </span>
+            <div>
+                <h4>Oídio</h4>
+                <ul>
+                    <li>Temperatura favorável ao fungo: cerca de 20 °C (19 °C a 21 °C)</li>
+                    <li>Molhamento contínuo: 15 a 20 h (umidade ≥ 80%)</li>
+                </ul>
             </div>
-          </div>
+        </div>
+        <span class="badge-tag tag-oidio">Risco de Oídio</span>
+    </div>
 
-          <div class="criterios-footer">
-            <p>ⓘ A condição ambiental avalia o cenário geral.</p>
-            <p>O risco fúngico identifica risco específico de doenças.</p>
-          </div>
+    <div class="criterio-card mildio-card">
+        <div class="criterio-body">
+            <span class="criterio-icon icon-mildio">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 8v4l2.5 2.5" />
+                </svg>
+            </span>
+            <div>
+                <h4>Botrytis</h4>
+                <ul>
+                    <li>Temperatura favorável ao fungo: 16 °C a 23 °C</li>
+                    <li>Molhamento foliar: 4 a 6 h (umidade ≥ 80%)</li>
+                </ul>
+            </div>
+        </div>
+        <span class="badge-tag tag-mildio">Risco de Botrytis</span>
+    </div>
+</div>
+
+<div class="criterios-footer">
+    <p>ⓘ Temperatura na faixa favorável ao fungo com umidade < 80% indica <strong>Atenção</strong>.</p>
+    <p>Com umidade ≥ 80%, ativa o <strong>Risco</strong> do fungo correspondente.</p>
+</div>
         </div>
       </section>
     </main>
@@ -205,4 +269,4 @@
   <script src="./js/dashboard.js"></script>
 </body>
 
-</html>
+</html>np

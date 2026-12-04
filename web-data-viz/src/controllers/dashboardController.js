@@ -1,5 +1,38 @@
 var dashboardModel = require("../models/dashboardModel");
 
+function classificarRiscoFungico(temperatura, umidade) {
+    if (temperatura === null || umidade === null || temperatura === undefined || umidade === undefined) {
+        return { risco: "Sem leitura", nivel: "Ideal" };
+    }
+
+    var t = Number(temperatura);
+    var u = Number(umidade);
+
+    // 1. Risco ativo: temperatura ótima + umidade elevada (molhamento foliar >= 80%)
+    if (u >= 80) {
+        if (t >= 20 && t <= 22) {
+            return { risco: "Risco de Míldio", nivel: "Crítica" };
+        }
+        if (t >= 19 && t <= 21) {
+            return { risco: "Risco de Oídio", nivel: "Crítica" };
+        }
+        if (t >= 16 && t <= 23) {
+            return { risco: "Risco de Botrytis", nivel: "Crítica" };
+        }
+    }
+
+    // 2. Atenção: temperatura na faixa de proliferação, mas umidade ainda abaixo de 80%
+    if (t >= 20 && t <= 22) {
+        return { risco: "Atenção · Míldio/Oídio", nivel: "Atenção" };
+    }
+    if (t >= 16 && t <= 23) {
+        return { risco: "Atenção · Botrytis", nivel: "Atenção" };
+    }
+
+    // 3. Fora da faixa de proliferação
+    return { risco: "Sem risco", nivel: "Ideal" };
+}
+
 function buscarDadosGerais(req, res) {
     var idVinhedo = req.params.idVinhedo;
 
@@ -16,10 +49,23 @@ function buscarDadosGerais(req, res) {
             var atencao = 0;
             var criticos = 0;
 
-            setores.forEach(function (s) {
-                if (s.condicao === "Ideal") ideais++;
-                else if (s.condicao === "Atenção") atencao++;
-                else if (s.condicao === "Crítica") criticos++;
+            var setoresFormatados = setores.map(function (s) {
+                var status = classificarRiscoFungico(s.temperatura, s.umidade);
+
+                if (status.nivel === "Ideal") ideais++;
+                else if (status.nivel === "Atenção") atencao++;
+                else if (status.nivel === "Crítica") criticos++;
+
+                return {
+                    idSetor: s.idSetor,
+                    idSensor: s.idSensor,
+                    nomeSetor: s.nomeSetor,
+                    temperatura: s.temperatura !== null ? Number(s.temperatura).toFixed(1) : "--",
+                    umidade: s.umidade !== null ? Math.round(Number(s.umidade)) : "--",
+                    condicao: status.nivel,
+                    risco: status.risco,
+                    ultimaLeitura: s.ultimaLeitura || "Sem leitura"
+                };
             });
 
             var datas = [];
@@ -48,18 +94,7 @@ function buscarDadosGerais(req, res) {
                     mildioTotal: mildioTotal,
                     oidioTotal: oidioTotal
                 },
-                setores: setores.map(function (s) {
-                    return {
-                        idSetor: s.idSetor,
-                        idSensor: s.idSensor,
-                        nomeSetor: s.nomeSetor,
-                        temperatura: s.temperatura !== null ? Number(s.temperatura).toFixed(1) : "--",
-                        umidade: s.umidade !== null ? Math.round(Number(s.umidade)) : "--",
-                        condicao: s.condicao,
-                        risco: s.risco,
-                        ultimaLeitura: s.ultimaLeitura || "Sem leitura"
-                    };
-                }),
+                setores: setoresFormatados,
                 historicoAlertas: {
                     datas: datas,
                     mildio: mildioSerie,
